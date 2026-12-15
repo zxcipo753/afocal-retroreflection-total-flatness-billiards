@@ -1,0 +1,1665 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Peiwei Wu and Qian Peng},
+  pdftitle={Total Flatness and Isometry Rigidity of Wide-Angle Afocal, Retroreflecting, and Zero-Deflection Smooth Euclidean Billiards}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Lines}{\mathcal L}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{F_{\infty}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\af}{\mathrm{af}}
+\newcommand{\Naf}{N_{\af}}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dir}{\operatorname{dir}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Zword}{\mathcal Z_{w,z}}
+\newcommand{\RR}{R_{w,z}}
+\newcommand{\CC}{C_{w,z}}
+\newcommand{\partno}[1]{\par\smallskip\noindent\textup{\textbf{(#1)}}\enspace}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+
+\title{Total Flatness and Isometry Rigidity of Wide-Angle Afocal, Retroreflecting, and Zero-Deflection Smooth Euclidean Billiards}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 15, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose that a finite sequence of specular reflections takes parallel rays to
+parallel rays to all orders in both position and direction at one transverse
+ray. We prove that its full Taylor map on oriented lines is induced by a
+Euclidean isometry. With positive flights every reflecting germ agrees to
+infinite order with its tangent hyperplane. The proof converts independence
+of the impact parameter into a line identity for four translated words and
+uses the reduced-path theorem of Peng and Wu. A nonzero second fundamental
+form at any hit gives a computable order bound depending only on dimension
+and reflection count. We deduce measure and dimension bounds for exact
+retroreflection and zero deflection, including countable systems of smooth
+mirrors. In every dimension \(d\ge2\) smooth bounded exterior obstacles attain
+the dimension bound \(2d-3\). Smooth mirrors without planar open patches can
+nevertheless realize either direction law on a set of positive measure.
+\end{abstract}
+
+\section{The direction of a reflected beam}\label{sec:intro}
+
+Two parallel plane mirrors translate a beam. A corner of mutually orthogonal
+mirrors reverses it. Both effects persist when we vary the incident direction.
+For a \emph{single} incident direction there is much more freedom. In the
+periscope theorem of Plakhov, Tabachnikov and Treschev~\cite{PTT}, two
+reflections implement gradient maps between parallel bundles under the local
+realization hypotheses, and in three-space four or six suffice locally for
+the two orientation classes of plane diffeomorphisms. What remains of this
+freedom if parallelism is required for a whole open set of directions?
+
+This question concerns the exact realization of symplectic maps by reflections,
+discussed in \cite{PTT} and in the introduction to Glutsyuk's Problem~2
+in~\cite{BFG}. The approximation question in that problem allows a limiting
+process. We work with a fixed finite composition. Even the formal problem
+at one ray distinguishes these settings. On a cotangent bundle every local
+diffeomorphism of the base has a symplectic lift. We show that the only base
+maps arising here are restrictions of orthogonal transformations. Moreover,
+the freedom to translate the cotangent fibers collapses to that supplied by
+a single ambient translation.
+
+The distinction between direction and line matters in exterior billiards.
+The constructions of Aleksenko and Plakhov~\cite{AP} concern a prescribed
+direction. Plakhov and Roshchina~\cite{PR} prove finiteness of the directions
+of invisibility for their class of planar piecewise smooth bodies by studying
+the convex hull. The retroreflectors in \cite{BKMP,Pl} illustrate the effect
+of taking limits in the distribution of exit directions. Here we consider
+exact laws on the space of incident lines, locally on a prescribed sequence
+of patches. The arguments apply inside a cavity as well as in the exterior
+and use no extremal point of the body.
+
+The main input is the theorem on reduced paths in Peng and Wu~\cite{PW}.
+Their action argument for invisibility requires return to the original
+oriented line. For instance, it cannot exclude the translated line produced
+by a periscope. The idea here is to compare the system with a translated
+copy. Following that copy by the inverse system gives a shift on each
+direction fiber. A second translation commutes with this shift. The resulting
+identity has four blocks, and its usefulness depends on proving that
+reductions cannot destroy the four separate copies of a nonlinear path.
+We give this argument in Sections~\ref{sec:comm}--\ref{sec:trace}.
+
+\subsection{Statements and conventions}
+
+Write \(m=d-1\), \(d\ge2\). An oriented line is represented uniquely by
+\[
+ (x_\perp,u),\qquad |u|=1,\quad x_\perp\cdot u=0,\qquad
+ X(t)=x_\perp+tu .
+\]
+Thus \(\Lines=\Lines(\R^d)\simeq T^*S^{d-1}\) by the Euclidean metric.
+Write \(\pi_u X=X-(X\cdot u)u\). The action of \(h(X)=OX+t\),
+\(O\in\OO(d)\), on lines is
+\begin{equation}\label{eq:h}
+ h_*(x_\perp,u)=(Ox_\perp+\pi_{Ou}t,Ou).
+\end{equation}
+A word \(W=(M_1,\ldots,M_q)\), \(q\ge1\), lists the mirrors in travel
+order. Its successive contacts, directions and signed flights satisfy
+\begin{equation}\label{eq:path}
+ u_i=u_{i-1}-2(u_{i-1}\cdot\nu_i)\nu_i,\qquad
+ P_{i+1}-P_i=\ell_i u_i\quad(1\le i<q),
+\end{equation}
+where the reflection formula holds also at \(i=q\) and \(\nu_i\) is a unit
+normal. Regularity means that the chosen points lie on the indicated smooth
+patches and \(u_{i-1}\cdot\nu_i\ne0\). For formal graphs we prescribe these
+data at the centers, denoted by stars. Each graph has its own center.
+The formal map is
+\(\Phi_W(x_\perp,u_0)=(\pi_{u_q}P_q,u_q)\).
+A formal mirror is flat if its graph equals its tangent hyperplane as a
+series. A smooth mirror is formally flat at a point if its Taylor graph is
+flat there.
+
+We call the word \emph{formally afocal} at the reference ray if
+\begin{equation}\label{eq:af}
+ u_q(x_\perp,u)=\psi(u)
+\end{equation}
+in the full \(2m\)-variable Taylor ring. Thus all coefficients involving
+at least one fiber increment vanish, including coefficients involving
+direction increments as well. All assertions about actual flights below use
+\(\ell_i^*>0\) unless signed travel is expressly allowed. For \(q=1\)
+this condition is empty.
+
+\begin{theorem}[Isometry rigidity and total flatness]\label{thm:main}
+Suppose that \eqref{eq:af} holds for a regular formal word.
+
+\partno{1} For arbitrary signed flights let \(h_W\) be the product, in
+travel order, of the affine reflections in the formally flat members of
+\(W\), with empty product the identity. Then \(\Phi_W=(h_W)_*\).
+In particular \(\psi(u)=Ou\) for the orthogonal part of \(h_W\).
+After moving the planes to the end the remaining marked word reduces to
+the empty word by the interchanges and cancellations of
+Section~\ref{sec:input}, grouping successive advances on a quadric.
+
+\partno{2} If the flights are positive, every mirror is formally flat.
+With \(H_i\) its affine tangent plane and \(R_{H_i}\) reflection in that
+plane, \(h_W=R_{H_q}\cdots R_{H_1}\) and
+\[
+ q\ge\rank(I-O).
+\]
+For retroreflection \(O=-I\), the normals span \(\R^d\), \(q\ge d\) and
+\(h_W(X)=-X+t\). For zero deflection \(O=I\), \(q\ge2\) and
+\(h_W(X)=X+t\) with \(t\ne0\).
+
+\partno{3} Suppose a regular smooth positive-flight branch images an open
+object region stigmatically. Thus on an open set of incident pairs
+\((P,u)\), the images of the rays through \(P\) pass through a common
+point \(F(P)\). Locally \(F\) is a Euclidean isometry and all illuminated
+mirror patches of the branch are planar.
+\end{theorem}
+
+Put \(\omega=\dd(x_\perp\cdot\dd u)\) and let \(\mu=|\omega^m|/m!\).
+For a smooth patch \(M\) write
+\[
+ \FF(M)=\{P\in M:\ \text{all positive-order derivatives of a local
+ unit normal vanish at }P\}.
+\]
+This is the relatively closed set of formally flat points. Indeed in a
+graph chart the first derivatives of the height are ratios of normal
+components, and conversely. A connected real analytic nonplanar patch has
+\(\FF=\varnothing\) by analytic continuation. The same holds if at each
+point some finite-order derivative of the graph beyond its tangent plane
+is nonzero. Write \(S=\dd\nu|_{TM}\) for the shape operator, with either
+choice of normal. Use any local fiber coordinates \(b\) and base
+coordinates \(a\) on \(\Lines\).
+
+\begin{theorem}[Order of contact and size of the exceptional sets]\label{thm:order}
+For regular positive-flight branches the following assertions hold.
+
+\partno{1} If one contact on a smooth word is outside \(\FF\), then
+\(\partial_a^\beta\partial_b^\alpha u_q\ne0\) at the ray for some
+\(|\alpha|\ge1\).
+
+\partno{2} If some contact has \(\rank S\ge1\), the derivative can be
+chosen with \(1\le|\alpha|+|\beta|\le\Naf(d,q)\) for a computable integer
+independent of the mirrors. Regularity \(C^{\Naf(d,q)+1}\) suffices.
+On a compact subset \(K_0\) of the regular domain with this curvature
+condition at every ray, for fixed \(O\in\OO(d)\),
+\begin{equation}\label{eq:sub}
+ \mu\{L\in K_0:|u_q(L)-Ou_0(L)|\le\varepsilon\}
+     =O\bigl(\varepsilon^{1/\Naf(d,q)}\bigr).
+\end{equation}
+
+\partno{3a} For a countable family of \(C^\infty\) patches, consider
+finite paths having a hit on some \(M\) with \(\HH^m(\FF(M))=0\).
+A measurable set of such incident rays on which the outgoing directions
+take at most countably many values for each fixed incident direction is
+\(\mu\)-null. This includes any prescribed direction law, in particular
+\(u_{\rm out}=Ou_{\rm in}\). For an obstacle or cavity with this nullity
+condition on every patch, the directions of zero resistance and of exact
+retroreflection have spherical measure zero, counting directions with
+positive incident cross section and regular finite scattering almost
+everywhere on it.
+
+\partno{3b} Among finite paths with a hit outside \(\FF\), those satisfying
+\(u_{\rm out}=Ou_{\rm in}\) for fixed \(O\) lie in a countable union of
+smooth hypersurfaces of \(\Lines\), hence have Hausdorff dimension at most
+\(2d-3\). This applies to every path hitting a piece with
+\(\FF=\varnothing\). In the plane the same holds for
+\(u_{\rm out}\cdot u_{\rm in}=c\) for each \(c\in[-1,1]\).
+
+\partno{4} For an obstacle with boundary covered by countably many smooth
+patches, including planes, the same hypersurface and dimension conclusions
+hold for return to the same oriented line after a positive finite number
+of regular reflections. Invisibility by such reflections is impossible on
+a positive-measure set of directions, or from a set of observers meeting
+a positive-measure family of lines. Directions and observers here have a
+positive measure of incident rays hitting the obstacle. For observers the
+exceptional null set of directions may depend on the observer.
+\end{theorem}
+
+\begin{theorem}[Sharpness]\label{thm:sharp}
+The following examples exist in every \(d\ge2\).
+
+\partno{1} For any \(h=R_{H_k}\cdots R_{H_1}\) and any smooth curved
+mirror \(M\), the signed word
+\[
+ M,\ H_1,\ldots,H_k,\ h(M)
+\]
+induces \(h_*\) on regular branches paired at \(P,h(P)\), with
+\(\sum_{i=1}^{k+1}\ell_i=0\). For every nonidentity \(h\) one can choose
+a factorization giving an open set with the first \(k\) flights positive
+and the last negative. One may take \(k=d\) for a central inversion and
+\(k=2\) for a nonzero translation.
+
+\partno{2} Mirrors curved on a dense open set, with no planar open
+subset, can give exact zero deflection in two reflections or exact
+retroreflection in \(d\) reflections on sets of positive Liouville measure.
+
+\partno{3} Smooth bounded exterior obstacles with \(\FF=\varnothing\)
+attain dimension \(2d-3\) for retroreflection in two reflections and for
+zero deflection in three. The rays enter and leave freely at infinity.
+In the second example they even return to the same oriented line.
+\end{theorem}
+
+The qualification on the choice of planes in part~\textup{(1)} is
+necessary. For example, two consecutive copies of one plane force a zero
+flight. We discuss the identity isometry in Section~\ref{sec:signed}.
+
+\section{Formal line maps and reduced paths}\label{sec:input}
+
+\subsection{Incidence and the symplectic form}
+
+All series at a specified center are series in increments. To intersect
+\(X+tu\) with a graph of defining equation \(f=0\), solve
+\(f(X+tu)=0\) about the prescribed value of \(t\). Its linear coefficient
+in the unknown increment is a unit since \(\nabla f\cdot u\ne0\) there.
+Successive homogeneous degrees therefore give a unique series. The
+reflection formula with a nonunit normal \(N\) subtracts
+\(2(N\cdot u)N/(N\cdot N)\). Reversing the same choices in reverse
+order recovers the input. In particular every intermediate line is a
+full system of formal coordinates. The map to each \(P_i\) has rank \(m\).
+Indeed, before that reflection, at fixed direction the projection of the
+tangent plane onto the perpendicular intercept space is an isomorphism.
+Equivalently one can use the contact and incoming direction as coordinates.
+
+Let \(\lambda=x_\perp\cdot\dd u\). At any selected point \(P\) on a line
+one has \(\lambda=P\cdot\dd u\), since \(u\cdot\dd u=0\). Across a
+reflection from \(u\) to \(v\),
+\[
+ \lambda_{\rm in}-\lambda_{\rm out}
+ =P\cdot\dd(u-v)=\dd\bigl(P\cdot(u-v)\bigr),
+\]
+because \((u-v)\cdot\dd P=0\). This proves symplecticity formally. We use
+the signed action
+\begin{equation}\label{eq:action}
+ \A(W)=\sum_{i=1}^q (u_{i-1}-u_i)\cdot P_i .
+\end{equation}
+For a final isometry \(X\mapsto OX+t\) add \(-(Ou_q)\cdot t\).
+At each reflection the summand is also the loss of \(u\cdot X\) if
+\(X\) on the incoming line is mapped by the affine tangent reflection.
+This follows by evaluating at \(X=P_i\), since translating \(X\) along
+the unit ray adds the same scalar on both sides.
+
+\begin{lemma}[The fiber map]\label{lem:fiber}
+For a formally afocal symplectic germ, \(\dd\psi\) is invertible and
+\begin{equation}\label{eq:affine}
+ \Phi(x_\perp,u)=\bigl(A(u)x_\perp+b(u),\psi(u)\bigr),
+ \qquad A(u)=(\dd\psi_u)^{-T}.
+\end{equation}
+Here the transpose uses the Euclidean metrics on the two tangent spaces.
+In cotangent coordinates the offset \(\beta\) satisfies
+\(\dd((\dd\psi)^T\beta)=0\), regarding the column as a one-form.
+\end{lemma}
+\begin{proof}
+Use \(q=(q_1,\ldots,q_m)\) temporarily for a coordinate vector on the
+sphere, \(p_i=x_\perp\cdot\partial_{q_i}u\). Then
+\(\lambda=\sum_i p_i\,\dd q_i\). Write \((\psi(q),\widetilde p(q,p))\)
+in the target chart and \(J=\partial_q\psi\). Comparing the coefficients
+of \(\dd p_j\wedge\dd q_i\) gives
+\[
+ \sum_a J_{ai}\partial_{p_j}\widetilde p_a=\delta_{ij}.
+\]
+Thus \(\det J\) times \(\det\partial_p\widetilde p\) is 1, so both
+constant terms are nonzero. Integrating
+\(\partial_p\widetilde p=J^{-T}\) coefficientwise yields
+\(\widetilde p=J^{-T}p+\beta(q)\), absorbing the center of \(p\) in
+\(\beta\). Now \(\Phi^*\lambda-\lambda=(J^T\beta)\cdot\dd q\).
+Its closedness gives precisely the remaining equations, proving the
+claim and its metric form. Conversely every such formula is symplectic.
+A closed formal one-form is exact by integration on radial segments
+degree by degree. In particular \(\widetilde p=J^{-T}(p-\nabla_q F)\)
+works for arbitrary \(F\) and invertible \(J=\partial_q\psi\).
+\end{proof}
+
+\subsection{The input from the formal path theorem}
+
+We specify what is used from~\cite{PW}. Their Theorem~B says that a
+regular formal identity on oriented lines, even with a final fixed
+isometry, has zero action. We also use the stronger conclusion of the
+direct check in their \S18.2, based on Theorem~18.1. We recall the
+precise meaning of reduction so that its use with extra parameters can
+be checked.
+
+Work first in the fraction field of real series in \(2m\) phase variables,
+complexifying for polynomial relations. A generic point means the given
+series regarded as field elements. One may expand there in fresh increments
+by the Taylor homomorphism. In a graph chart a mark consists of \(P\)
+with free coordinates \(X=(X_1,\ldots,X_m)\) and the graph derivatives
+\(f_I\) at \(X\), including order zero, satisfying
+\begin{equation}\label{eq:graph}
+ \partial f_I=\sum_j f_{I+e_j}\partial X_j
+\end{equation}
+for every phase derivation \(\partial\). The \emph{label} is the ideal
+of polynomial relations over the complex constants on the position and
+these individual derivatives. Chart changes are made by implicit
+differentiation. In particular the label does not include the derivatives
+of the position with respect to the incoming ray. A position has algebraic
+closure either an irreducible hypersurface or all of affine space, since
+\(m\) graph coordinates are independent. In the first case the mirror is
+called algebraic and implicit differentiation at its generic smooth point
+recovers the label from the hypersurface.
+
+The following are the rules from \cite[\S\S2, 9, 12.1, 18.1]{PW}.
+They preserve the map on oriented lines and the action. Adjacent
+interchanges have rational inverse transports of marked choices and
+preserve the individual labels.
+\begin{enumerate}
+\item Identical consecutive contacts on the same germ cancel. Indeed at
+coincident positions the full jets agree by the submersion to the graph
+coordinates. On a quadric the two contacts of a generic line are ordered
+by choosing one. Repeating the contact cancels, while going to the other
+advances. A nonzero power of the advance counts as one letter. Adjacent
+powers of the same quadric merge, with deletion if the power becomes zero.
+The individual steps of each power are retained.
+\item For a nonlinear mirror \(B\) at \(P\) put
+\(F_P=P+\ker S_B(P)\), the flat of constant tangent plane. For a second,
+distinct label \(A\) at \(Q\), with normal \(N_A\), the symmetry criterion
+\cite[Proposition~2.3, (2.2)]{PW} is
+\begin{equation}\label{eq:sym}
+ N_A(Q)\in\dir F_P+\C(Q-P)
+\end{equation}
+over the field of \emph{independent} generic jets, with scalar extension
+understood. Either order of the names is allowed. In the order \(A,B\)
+let \(L\) be the middle line and \(R_P,R_Q\) the affine tangent
+reflections. The new \(B\)-mark is \(P'=R_QL\cap F_P\) and the new
+\(A\)-mark is \(Q'=R_P Q\). The former is continued along the flat
+and the latter is reflected with its whole jet. The opposite move uses
+the inverse transport.
+\item For confocal quadrics the dual forms on their common active dual
+space agree up to scaling and addition of a multiple of the squared
+normal form. Here the active dual space of a homogeneous quadric matrix
+\(B\) is \(\im B=(\ker B)^\perp\) in the sense of annihilators, and the
+dual form is the inverse on the quotient by \(\ker B\). This convention
+includes cylinders and cones. In \cite[\S9.6]{PW} one uses a fixed
+normalization of each matrix and carries the signed scalar
+\begin{equation}\label{eq:sign}
+ s_B=u^T B P
+\end{equation}
+through the other reflection, writing \(u,P\) homogeneously with last
+coordinates \(0,1\). It singles out the root on a given line since the
+two derivatives of the quadratic restriction are opposite. The direction
+here is propagated by reflection, without reversing its sign on a
+negative flight. At the same contact reflection changes \(s_B\) to
+\(-s_B\), so keeping the carried value selects the other contact on
+the next advance. These rules apply constituent by constituent to powers.
+\end{enumerate}
+The algebraic interchanges used in \cite[\S9]{PW} are the symmetry and
+common dual pencil constructions above. A word without planes is reduced
+when no sequence of allowed interchanges of distinct labels exposes a
+cancellation or merger. A reduction decreases the number of letters,
+so a reduced order can be reached in finitely many reductions. Uniqueness
+of this order is unnecessary.
+
+\paragraph{The reduced-path obstruction.}
+No nonempty reduced word, even followed by a fixed isometry, returns the
+generic unoriented line identically. To recall the deduction from
+\cite[Theorem~18.1]{PW}, take the suffix field generated by the line
+after the first letter and the remaining marked data, without unit
+directions. Both lines bounding the first letter would belong to this
+field. For a nonquadric their intersection gives the contact rationally,
+since a generic transverse ray at a fixed point is not normal. The end
+assertions of that theorem make the contact transcendental in the
+nonalgebraic case and of degree \(e\) or \(e-1\) for algebraic degree
+\(e\ge3\). For a quadric power both orderings over the shared line are
+conjugate over the suffix field. With \(T\) the advance, \(J\) the exchange
+and \(\pi\) the projection to the line, this would give
+\(\pi T^n=\pi T^nJ=\pi T^{-n}\) for \(n\ne0\), since \(JTJ=T^{-1}\).
+Thus \(T^{2n}\) acts over the two-sheeted cover's base and \(T^{4n}=1\).
+On the good diagonal the differential of \(T\) is
+\((x,p)\mapsto(p,2p-x)\) by \cite[(8.2)]{PW}. Its \(j\)-th power adds
+\(j(p-x)\) to both entries, which excludes finite order. This is the
+two-end argument of \cite[\S18.2]{PW}. The field assertions of that
+theorem and the marked interchange theorems are our external inputs.
+
+\subsection{Changing constants and choosing a regular center}\label{sec:descent}
+
+A reduction may introduce rational denominators vanishing at the original
+center. Also the translations below are constants for phase differentiation.
+We justify both operations by descent to ordinary real Taylor series.
+This avoids a transfer assertion about arbitrary infinite series.
+
+\begin{lemma}[Real Taylor specialization]\label{lem:spec}
+Let \(K\) be an ordered differential field of characteristic zero with
+finitely many commuting derivations \(\partial_1,\ldots,\partial_l\).
+Let \(E\) be the differential subfield generated over \(\Q\) by a finite
+tuple \(f\). For any finite list of strict signs in \(E\) there is a field
+embedding \(\rho:E\hookrightarrow\R\) preserving the listed signs.
+The embedding need not preserve the whole order. The map
+\begin{equation}\label{eq:tay}
+ H\longmapsto \mathcal T H
+  =\sum_{\alpha\in\N^l}\rho(\partial^\alpha H)
+                       \frac{y^\alpha}{\alpha!}
+\end{equation}
+is an injective differential homomorphism into \(\R[[y]]\).
+\end{lemma}
+\begin{proof}
+We give the argument of real specialization in \cite[Lemma~A.2]{PW}
+with a generic choice of the finite-dimensional point. Order the entries
+\(\partial^\alpha f_i\) by \((|\alpha|,\alpha,i)\) lexicographically.
+An entry is dependent if algebraic over the field of preceding entries.
+For each dependent entry \(v\) choose an equation over the preceding
+ring whose derivative \(S\) in \(v\) is nonzero, using separability and
+clearing denominators. For \(|\gamma|>0\), differentiating gives
+\[
+ S\partial^\gamma v
+    =\text{a polynomial in entries preceding }\partial^\gamma v .
+\]
+Indeed only the entire increment on a single occurrence of \(v\) reaches
+that rank. Hence dependent multi-indices for each \(i\) form an upward
+closed set. It has finitely many minimal members, since an infinite
+sequence in \(\N^l\) has a coordinatewise nondecreasing subsequence by
+successive extraction.
+
+Take an order \(b\) containing the minimal equations, their separants
+\(S\), and the expressions for the sign tests. The field \(E\) is purely
+transcendental over the field \(E_b\) of entries through order \(b\),
+with basis the independent entries of higher order. Generation follows
+successively from the differentiated minimal equations, and a relation
+would contradict independence of its last occurring variable.
+Write \(E_b=\Q(t_1,\ldots,t_s)[\theta]\) with \(t\) a transcendence basis
+and \(\theta\) a primitive element. The minimal polynomial after clearing
+denominators, simplicity of its root, nonzero denominators and the required
+signs hold at a point over a real closure of \(K\). By real closed field
+transfer they hold at a real point. Near it the simple root is a real
+function of \(t\) by the implicit function theorem, with all strict
+conditions preserved. Choose \(t\) algebraically independent over \(\Q\)
+there, avoiding the countably many proper polynomial zero sets. This
+also covers \(s=0\). Irreducibility over the resulting rational function
+field is preserved by this isomorphism, so the root gives an embedding
+of \(E_b\). Map the remaining countably many free generators successively
+to reals transcendental over the preceding countable field. This proves
+the embedding assertion. The Leibniz rule proves \eqref{eq:tay}, and its
+constant term proves injectivity.
+\end{proof}
+
+\begin{lemma}[Descent of the obstruction]\label{lem:descent}
+The reduced-path obstruction holds with a real closed field \(R\) of
+constants and its complexification \(R(i)\) in place of \(\R,\C\).
+A reduced word obtained in a real phase fraction field can be realized
+at a regular real Taylor center with its reducedness intact. A formal
+afocal identity is preserved in this realization.
+\end{lemma}
+\begin{proof}
+Use the \(2m\) phase derivations on the fraction field of \(R[[s]]\),
+ordered by embedding in iterated Laurent series. Its constants are \(R\),
+as is seen by differentiating the Laurent expansions in each variable.
+Take \(E\) generated differentially by the finitely many positions, unit
+directions, input coordinates and any final isometry. All individual graph
+jets belong to \(E\). In fact choose a nonsingular \(m\)-minor of the free
+coordinates of each position and solve \eqref{eq:graph} successively,
+starting with the remaining position coordinate. Thus all rational
+transports belong to this same field. Applying \eqref{eq:tay} gives
+regular real formal marks, since each required nonzero minor or
+denominator has nonzero image at the new center. Equation
+\eqref{eq:graph} gives exactly the Taylor substitution in a graph with
+the specialized jet at zero, by successive differentiation. The input
+coordinates remain independent. If they are fiber and base coordinates,
+the vanishing of the fiber derivatives is preserved, using the inverse
+Jacobian to express these derivations if necessary.
+
+We check that enlarging the constants of the image to all of \(\C\)
+introduces no new reductions. For a list \(h_1,\ldots,h_a\) in a
+differential field, linear independence over its constants is equivalent
+to full column rank of
+\[
+       \bigl(\partial^\gamma h_j\bigr)_{\gamma,j}.
+\]
+Indeed normalize a minimal column dependence to have one coefficient 1.
+Differentiating and subtracting the next row gives a dependence of
+smaller support unless every coefficient is constant. Applied to a
+maximal independent sublist, the same argument shows that the unique
+coefficients expressing the other columns lie in the constant field.
+They are obtained by solving a finite nonsingular subsystem. For entries
+in \(E\) they therefore lie in \(E\) itself. Complexification amounts to
+adjoining \(i\) and the same argument applies.
+
+For each finite list of jet monomials the ranks are unchanged by
+\eqref{eq:tay}, since its derivative matrices at zero are obtained by
+\(\rho\), and every identically zero minor stays zero. The preceding
+description gives the original and new relation spaces by scalar
+extension from corresponding coefficient spaces. In particular this
+holds for the union of two lists when comparing labels, and for the
+tensor product of the two separate spaces when testing identities at
+independent jets. For the latter assertion reduce each factor separately
+to a monomial basis and compare coefficients in the product basis.
+Thus algebraicity, degree, equality of labels and the rank test
+\eqref{eq:sym} are preserved in both directions. A quadric equation
+can be normalized by one nonzero coefficient, so equality of active
+dual spaces and membership in the dual pencil are preserved by ordinary
+matrix elimination. All these tests use rational coefficients after
+choosing charts and clearing denominators. The resulting transports,
+including the chosen roots in \eqref{eq:sign}, commute with the embedding.
+Hence any finite sequence exposing a reduction after specialization
+would expose the same reduction before it. Injectivity here avoids
+having to bound the lengths of the possible sequences.
+
+An identity on lines specializes to an identity, contradicting the real
+obstruction for a nonempty reduced word. This proves the asserted use
+of \cite[\S18.2]{PW} over \(R,R(i)\) without a separate extension of
+any analytic classification theorem.
+\end{proof}
+
+\section{Two translations and an identity on lines}\label{sec:comm}
+
+\subsection{Removing planes}
+
+Write the word in the form
+\[
+ W=\mathcal H_0\, M_{i_1}\,\mathcal H_1\cdots
+                 M_{i_s}\,\mathcal H_s
+\]
+where \(M_{i_a}\) are all the nonlinear formal mirrors and the
+\(\mathcal H_a\) are blocks of planes, possibly empty. Write \(F_a\)
+for the product of reflections of the block, latest on the left, and
+\(g_a=F_{a-1}\cdots F_0\). Then \(h_W=F_s\cdots F_0\).
+Equivariance of incidence and of \eqref{eq:path} under isometries gives
+\begin{equation}\label{eq:unfold}
+ \widetilde M_a=g_a^{-1}M_{i_a},\qquad
+ \widetilde P_a=g_a^{-1}P_{i_a},\qquad
+ \Phi_W=(h_W)_*\circ\Phi_{\widetilde W},
+ \qquad \widetilde W=(\widetilde M_1,\ldots,\widetilde M_s).
+\end{equation}
+Indeed commuting an isometry \(g\) past a subsequent reflection in \(M\)
+replaces that mirror and its mark by their inverse images under \(g\).
+If \(h_W(X)=HX+c\), the remaining map is afocal with direction
+\(H^{-1}\psi(u)\). Reduce \(\widetilde W\) by the rules above. Write
+\(U=W_{\red}\) and suppose its length \(r\) is positive, counting
+a nonzero power as one letter. The identities of maps hold in the
+original fraction field. For the contradiction we may work at a regular
+real center for \(U\) by Lemma~\ref{lem:descent}. Stars in the next
+construction refer to this center. Expand powers into their constituent
+reflections when specifying actual contacts.
+
+\subsection{The commutator as a marked path}
+
+Write the map of \(U\) as \(\Phi(x,u)=(A(u)x+b(u),\chi(u))\) by
+Lemma~\ref{lem:fiber}, with \(x=x_\perp\). The translation by \(v\)
+acts by \(T_v(x,u)=(x+\pi_u v,u)\). Translate all mirrors and reference
+marks of \(U\) by \(v\). Its map is
+\[
+ \Phi_v=T_v\Phi T_{-v},\qquad
+ \Phi_v(x,u)=
+ \bigl(A(u)x+b(u)+\pi_{\chi(u)}v-A(u)\pi_u v,\chi(u)\bigr).
+\]
+Juxtaposition of words will mean first the left, then the right word.
+The reversed word \(U^{\rev}\) realizes \(\Phi^{-1}\) with the same
+oriented lines in reverse order, using signed travel. For
+\(\Xi_w=(U+w)\cdot U^{\rev}\) this gives
+\begin{equation}\label{eq:shift}
+ \Phi_{\Xi_w}=\Phi^{-1}\Phi_w,\qquad
+ \Phi_{\Xi_w}(x,u)=(x+\Delta_w(u),u),\qquad
+ \Delta_w(u)=A(u)^{-1}\pi_{\chi(u)}w-\pi_u w .
+\end{equation}
+Both \(T_z\) and \(\Phi_{\Xi_w}^{-1}\) add a function of \(u\) to \(x\).
+They commute. Consequently the four-block word
+\begin{equation}\label{eq:comm}
+ \Zword=(U+w)\cdot U^{\rev}\cdot(U+z)\cdot(U^{\rev}+w+z)
+\end{equation}
+has line map
+\(T_z\Phi_{\Xi_w}^{-1}T_{-z}\Phi_{\Xi_w}=\Id\). In particular
+the last translation is \(w+z\), since the inverse of the first pair
+uses \(U\) followed by \(U^{\rev}+w\).
+
+Take \(w,z\) to be two tuples of \(d\) independent indeterminates. Give
+\(\Frac\R[[w,z]]\) an order by an iterated Laurent series embedding and
+let
+\[
+ \RR=\bigl(\Frac\R[[w,z]]\bigr)^{\rm rc},\qquad
+ \CC=\RR(i)
+\]
+for a real closure with that order. To verify all substitutions, first
+work in the joint ring \(\R[[w,z,\xi]]\), where \(\xi\) denotes the
+\(2m\) input increments. At \(w=z=0\) block 1 goes forward. Block 2
+starts on its last outgoing line at the very same last contact. A
+reflection there recovers the preceding oriented line, and the next
+flight is the negative of the last forward flight. Inductively all
+flights are retraced with opposite signs, with zero travel at the
+junction. Block 3 starts at the first contact again and block 4 repeats
+the reverse traversal. At a reversed hit the new incidence scalar is
+the negative of the old one, hence nonzero.
+
+For clarity, at each stage with incident representative \(X+tu\),
+shift \(s_\alpha\) and unshifted local equation \(f_i=0\), solve
+\[
+ f_i(X+tu-s_\alpha)=0,\qquad
+ (s_1,s_2,s_3,s_4)=(w,0,z,w+z).
+\]
+At the joint center the argument is the prescribed \(P_i^*\), and
+the derivative in \(t\) is the nonzero scalar just checked. Induction
+by the formal implicit function theorem gives every contact and
+reflected direction in the joint ring. In particular at \(\xi=0\)
+each contact is \(P_i^*+O(w,z)\) and each incidence scalar is a unit.
+All shifted-back graph arguments have zero increments at the joint
+center. We can now collect coefficients in \(\xi\) and extend them to
+\(\RR\). The graph at each new center uses its Taylor coefficients
+there, already defined by the joint substitution. No infinite series
+has been evaluated at a non-infinitesimal element of a field.
+This proves \eqref{eq:comm} is a regular formal identity.
+
+\subsection{The individual blocks and their labels}\label{sec:labels}
+
+After subtracting its common shift, each block is the original forward
+or reversed word in new input coordinates. At \(w=z=0\) the coordinate
+change is invertible, since all preceding branches are reversible.
+The centered substitution with \(w,z\) retained is therefore invertible
+in the joint ring. A finite list of unshifted jet monomials independent
+over the original constants remains so over \(\CC\). Indeed a full-rank
+phase derivative minor from Lemma~\ref{lem:descent} is nonzero before
+substitution and remains nonzero after an invertible change of phase
+variables, using the chain rule and its inverse for the rows. Equivalently,
+reduce the derivative matrix modulo \((w,z)\) and use the rank there.
+All original relations persist. The argument applies to any corresponding
+finite rational transport after clearing denominators. Reversal inverts
+the transports and preserves cancellation and merger. Thus each isolated
+block is reduced over the new constants. The shifted-back labels are
+defined over the original constants, also after interchanges, since the
+rules preserve labels.
+
+\section{Why the four blocks cannot reduce}\label{sec:trace}
+
+Different blocks have distinct shifts. For \(\alpha\ne\beta\) set
+\(\delta=s_\beta-s_\alpha\). Its coordinates are algebraically independent
+over \(\R\), since \(\delta\) is one of
+\(\pm w,\pm z,\pm(w-z),\pm(w+z)\). In particular, for one fixed tuple
+\(w\) or \(z\), its coordinate derivations send \(\delta\) to
+\(\pm e_j\) for every \(j\), with a common sign. We use these derivations
+\(D\) on the coefficients, holding the input ray fixed. They extend
+uniquely to the algebraic extension in \(\CC\) by separability and
+commute with phase derivatives.
+
+For a label \(A\), let \(V_A\) be the real subspace spanned by its
+normals, in the sense that \(V_A^\perp\) is the space of constant
+vectors annihilated by the generic normal. Use the unshifted label and
+extend scalars thereafter. This definition gives the same space after
+extension by the rank argument above. If \(v\in V_A^\perp\), the constant
+field \(v\) is tangent to the entire recentered graph. Indeed all graph
+derivatives of the normal relation hold by \eqref{eq:graph} and the
+position rank. A graph equation is then preserved by translation along
+\(v\), by differentiating in coordinates with \(v\) as an axis.
+Consequently the graph is a cylinder over its projection to \(V_A\),
+and its local jet depends only on that projection. We call \(V_A\)
+the active space. Orthogonal projections below are the real projections
+extended linearly, also after complexification.
+
+\subsection{Which interchanges can cross a block boundary?}
+
+\begin{lemma}\label{lem:cross}
+Between different blocks the confocal rule is impossible. Every symmetry
+interchange between blocks has \(V_A\perp V_B\).
+\end{lemma}
+\begin{proof}
+Use dual coordinates \((n,c)\) for \(n\cdot X+c=0\).
+Translating a quadric by \(\delta\) pulls a test hyperplane back to
+\((n,c+n\cdot\delta)\). Subtract the first shift. For confocality the
+active dual spaces must first coincide after this shear. Their
+projections to the normal coordinates must therefore be the same
+real space \(V\). If an active dual space omits the intercept axis
+it is the graph \(c=l(n)\) of a linear form on \(V\). Both must then
+be graphs, and equality requires \(l_1(n)+n\cdot\delta=l_2(n)\)
+on \(V\). This is impossible for any nonzero fixed \(n\in V\).
+This case includes quadrics with an affine vertex.
+
+Otherwise both spaces are \(V\times\R\) before extension, with
+\(k=\dim V\ge2\) since the homogeneous rank of an irreducible quadric
+is at least three. With \(v=\pr_V\delta\), the \(k\) coordinates of
+\(v\) in a fixed orthonormal basis are independent. Write the real dual
+forms as \(q_j(n,c)=a_j c^2+2(b_j\cdot n)c+C_j(n)\). We would need
+\begin{equation}\label{eq:pencil}
+ q_2(n,c+n\cdot v)=\gamma q_1(n,c)+\eta |n|^2,\qquad\gamma\ne0 .
+\end{equation}
+In the central case \(a_2\ne0\), comparison forces \(a_1\ne0\),
+\(\gamma=a_2/a_1\) and \(a_2v+b_2=\gamma b_1\), fixing \(v\).
+The mixed case also fails by the coefficient of \(c^2\).
+In the parabolic case \(a_1=a_2=0\) both \(b_j\ne0\) by nondegeneracy
+on this space. Then \(b_2=\gamma b_1\) fixes \(\gamma\).
+The difference of the two fixed terms \(C_j\) need not be scalar.
+To eliminate it, differentiate \eqref{eq:pencil} with a translation
+derivation, obtaining
+\[
+       2(b_2\cdot n)(Dv\cdot n)=(D\eta)|n|^2 .
+\]
+For \(k\ge3\) the left matrix has rank at most two, forcing
+\(D\eta=0\), hence \(Dv=0\). For \(k=2\) evaluate at a nonzero real
+\(n\perp b_2\) to get the same conclusion, then use the polynomial
+identity. The \(Dv\) span \(V\), a contradiction. This also deals with
+two-dimensional active quotients in higher dimensions.
+
+For the symmetry rule suppose \(Q\) is on \(A\) in block \(\alpha\)
+and \(P\) on \(B\) in block \(\beta\). Use \emph{independent} unshifted
+jets \(Q^0,P^0\) over the old constants, held fixed under \(D\).
+This is legitimate by Section~\ref{sec:labels}, taking the product
+of the two label rings before adjoining the translation variables.
+Let \(\pi\) be the quotient by \(\dir F_{P^0}\). Since \(B\) is
+nonlinear, its generic shape rank is positive. Otherwise the normal
+would be constant and the graph affine. The quotient has dimension
+\(1+\rank S_B\ge2\). Now \(Q-P=Q^0-P^0-\delta\), so \eqref{eq:sym}
+implies
+\[
+ \pi N_A(Q^0)\wedge\pi(Q^0-P^0-\delta)=0 .
+\]
+Differentiating gives \(\pi N_A\wedge\pi e_j=0\) for all \(j\).
+Hence \(N_A\in\dir F_{P^0}\subset N_B(P^0)^\perp\).
+The reversed naming gives the same orthogonality. Since the two normal
+arguments are independent, expanding their vector coordinates in bases
+of their respective scalar spans shows that all coefficient vectors
+from opposite sides are orthogonal. These vectors span \(V_A,V_B\).
+\end{proof}
+
+\subsection{Stationarity of the translated jets}
+
+For an occurrence \(A\) originating in block \(\alpha\), put
+\(P_A^0=P_A-s_\alpha\). In a fixed graph chart write \(X_A^0\) for
+its free coordinates and \(f_{A,I}^0\) for the derivatives of the
+shifted-back graph there. In particular its order-zero entry has the
+dependent component of the translation subtracted. The invariant
+\(\mathcal I(\alpha)\) is that the shifted-back label is unchanged,
+so an algebraic support is \(X_A^{\rm alg,0}+s_\alpha\) with
+\(X_A^{\rm alg,0}\) defined over \(\R\), and for every \(D\)
+\begin{equation}\label{eq:station}
+ D f_{A,I}^0=\sum_j f_{A,I+e_j}^0\, D X_{A,j}^0,
+ \qquad N_A\cdot D P_A=N_A\cdot D s_\alpha .
+\end{equation}
+The second identity follows at order zero. These statements hold
+initially by joint formal substitution. The first identity is invariant
+under fixed graph coordinate changes by implicit differentiation.
+
+\begin{lemma}\label{lem:stat}
+Every allowed interchange preserves \(\mathcal I(\alpha)\) for each
+occurrence, including all the individual derivatives in \eqref{eq:station}.
+\end{lemma}
+\begin{proof}
+The label assertion follows from the marked interchange rules. For
+algebraic marks, after shift back the defining equation is fixed.
+Its implicit partial derivative in the graph direction is a unit at
+the generic point. Differentiating that equation and all its implicit
+derivative formulas proves \eqref{eq:station}. This covers confocal
+interchange.
+
+For symmetry in one block subtract the common translation. We give
+the two jet calculations for the rule \eqref{eq:sym}, omitting the
+superscript zero. On the \(B\)-side use homogeneous tangent covectors
+\(x(\sigma)\) with \(\sigma\) a set of \(r=\rank S_B\) independent
+Gauss coordinates. Such coordinates follow by completing a nonzero
+minor to coordinates, since the remaining Gauss functions have zero
+derivatives along the fibers. The equations of the contact flat are
+\begin{equation}\label{eq:flat}
+ x(\sigma)P=0,\qquad x_j(\sigma)P=0\quad(1\le j\le r),
+ \qquad x_j=\partial_{\sigma_j}x .
+\end{equation}
+Indeed the second equations follow by differentiating contact, and
+their restrictions to the tangent space have common kernel \(\ker S_B\).
+The matrix \((x_{jk}P)\) equals \((-x_jP_k)\) for lifts of the
+\(\sigma_k\) directions, hence is nonsingular since those directions
+are a basis modulo the kernel. This recovers the envelope near a regular
+mark by solving for \(\sigma\) and one dependent coordinate. Along the
+flat the recovery is rational at each jet order by implicit differentiation,
+with the same nonzero minor generically. The interchange uses this
+regular locus by \cite[Proposition~2.3]{PW}.
+
+Under \(D\), the original Gauss jet varies by Taylor shift in \(\sigma\)
+alone, by the chain rule in \eqref{eq:station} and independence of the
+other coordinates. The new point \(P'\) satisfies \eqref{eq:flat} with
+the very same \(\sigma\). In particular \(x DP'=0\), since
+\((Dx)P'=0\). More explicitly, applying \(1+\epsilon D\),
+\(\epsilon^2=0\), replaces the Gauss germ by its expansion at
+\(\sigma+\epsilon D\sigma\) and \(P'\) by \(P'+\epsilon DP'\) on this
+envelope. The unique implicit solution of \eqref{eq:flat} there is
+the Taylor shift of the original envelope at \(P'\). Comparing every
+graph coefficient gives the first identity of \eqref{eq:station} for
+the moved mark. This argument uses only rational identities on the
+flat, so no convergence along the slide is required.
+
+On the \(A\)-side write \(R_P X=P+H(X-P)\), \(H=I-2\nu\nu^T\).
+Since \(\nu\cdot DP=0\), the infinitesimal motion at a fixed target
+point \(Y\) is
+\[
+ (D R_P)(R_P^{-1}Y)=(DH)H(Y-P)
+      =2\bigl((D\nu)\nu^T-\nu(D\nu)^T\bigr)(Y-P).
+\]
+Here \(D\nu=S_B DP\), so this rotation vanishes on \(F_P\).
+By \eqref{eq:sym} its value at any point of the \(A\)-germ is tangent
+to that germ, since it is perpendicular to the flat directions and to
+the radius from \(P\). The identity holds to every order by the
+independent jet criterion, and also on the reflected germ since \(R_P\)
+fixes the flat and conjugates its rotation algebra to itself. A tangent
+vector field \(Y_0\) satisfies \(Y_0 f\in(f)\) for a graph equation
+\(f\), by division in the dependent coordinate. Thus
+\(1+\epsilon Y_0\) preserves its ideal. The fixed part of the reflection
+transports a moving graph jet by the ordinary chain rule, and the
+varying part just proved to preserve the ideal contributes only motion
+of its center. This gives \eqref{eq:station} at \(R_PQ\) to all orders.
+The same argument with reversed traversal treats the inverse rule.
+
+Across blocks, Lemma~\ref{lem:cross} gives orthogonal cylinders. In
+the order \(A,B\) one has \(P'=R_QP\), since the displacement is in
+\(V_A\subset\dir F_P\) and the reflected line meets the flat there.
+Likewise \(Q'=R_PQ\). Each displacement is in the passive space of
+the moved graph. The affine reflection of the other cylinder fixes
+its active projection pointwise, and the slide has the same effect
+on the jet by \eqref{eq:flat}. In active graph coordinates the height
+and all derivatives are unchanged and all derivatives involving a
+passive coordinate vanish. Subtracting each mark's \emph{own} shift
+therefore gives \eqref{eq:station}, even for a displacement depending
+on \(w,z\).
+\end{proof}
+
+Different blocks can never merge powers or cancel algebraic marks.
+Equality of the shifted supports would identify a fixed nonlinear
+hypersurface with the translate of another by a generic \(\delta\).
+For example, normalize a defining polynomial by a top-degree coefficient.
+Equality would be a polynomial identity in \(\delta\), making its
+gradient identically zero by differentiation. Equivalently the translation
+stabilizer has dimension at most \(d-2\), since invariance in \(d-1\)
+independent directions makes an irreducible hypersurface a plane.
+For cancellation of arbitrary marks the positions must agree and
+the normals be proportional. By \eqref{eq:station} this gives
+\(N_A\cdot D\delta=0\) for every \(D\), impossible since the \(D\delta\)
+span. Thus even a coincidence of two nonalgebraic marks is excluded.
+
+\subsection{Following one block through a sequence of swaps}
+
+It remains to exclude a reduction \emph{within} a block after other
+blocks have passed through it. Merely deleting the other labels from
+the list would lose the choices of marked roots. We retain a signed
+parameter on every intermediate line.
+
+\begin{lemma}[Subsequence of a block]\label{lem:trace}
+In any sequence of interchanges of \(\Zword\), keep just the letters
+of one block and the interchanges internal to it. These give a valid
+sequence on the original isolated block. A merger or cancellation of
+that block exposed in the full word is exposed in the isolated word.
+\end{lemma}
+\begin{proof}
+Give the entering line a parametrization \(X(t)=X_0+tu\).
+At a contact \(P=X(\tau)\) continue with \(P+(t-\tau)u'\).
+This is the pointwise affine tangent reflection of \(X(t)\).
+In particular the new parameter of the next contact is \(\tau+\ell\),
+including for \(\ell<0\). The quantity \(u\cdot X(t)-t\) drops by
+the action of the reflection. Since an interchange preserves action and
+the outgoing oriented line, it preserves the \emph{parametrized}
+outgoing line as well. Indeed this scalar and the perpendicular foot
+fix its parametrization. Give the isolated block the parametrized line
+it originally received in the four-block path.
+
+We claim inductively that each constituent occurrence \(A\) in the
+block has the same contact time \(\tau_A\), active position, active
+graph jet and active incoming and outgoing velocities in the two lists.
+For a cross-block interchange the two tangent reflections change only
+their own orthogonal coordinates and commute. On the incoming
+parametrized line \(X(t)\) the original contacts in order \(A,B\)
+are \(Q=X(\tau_A)\), \(P=R_Q X(\tau_B)\). In the opposite order
+they are \(P'=X(\tau_B)=R_QP\) and \(Q'=R_P X(\tau_A)\).
+The times and all asserted projections are unchanged, as are the
+active jets by Lemma~\ref{lem:stat}. An interchange entirely outside
+the block leaves its data unchanged by preservation of the parametrized
+output.
+
+For an internal interchange of \(A,B\) consider \(V=V_A+V_B\).
+On the middle line its two projections onto \(V_A,V_B\) are known for
+all \(t\) from the respective times, positions and velocities. These
+determine its projection onto \(V\), since a difference in \(V\)
+perpendicular to both spaces is zero. Reflection recovers the projected
+entering and leaving lines. Each full jet in this projection is the
+cylindrical extension of its own active jet. For the symmetry move
+\eqref{eq:sym}, the flat contains \(V^\perp\) in its direction and
+the affine tangent reflections leave the \(V^\perp\) coordinates unchanged.
+Intersection with the flat therefore gives the same parameter in both
+lists, with the other contact simply reflected at its old parameter.
+The continued jets agree on \(V\) by \eqref{eq:flat}, whose equations
+ignore \(V^\perp\).
+
+For the confocal move the quadratic restriction to a parametrized line
+depends only on its projection onto \(V\), since passive vectors are
+in the homogeneous kernel. In fact differentiating a defining quadratic
+along such a vector gives a linear polynomial vanishing on the quadric,
+hence zero. The projected data thus give the same \(s_B\) in
+\eqref{eq:sign} and the same selected parameter on the new incoming line.
+The next choice follows by the same calculation. No projected velocity
+is renormalized. In particular an advance cannot turn into an inverse
+choice through a change of speed. The argument also works in reverse
+order, and iterating proves the assertion for whole powers. These
+internal moves are allowed on the isolated block since they depend only
+on its labels and have the same regular projected data.
+
+At a first exposed merger the two quadric labels also coincide in
+the isolated list. At a first exposed cancellation the times of the
+adjacent contacts agree because their positions on a common unit line
+agree. They therefore agree in the isolated list, giving the same full
+position there, including passive coordinates. Equality of the active
+jets gives equality of the cylindrical germs. Both possibilities
+contradict isolated reducedness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(1)}]
+If \(r>0\), Lemmas~\ref{lem:cross}--\ref{lem:trace} exclude any first
+reduction in \eqref{eq:comm}. This is a reduced word of \(4r\) letters
+over \(\RR\) returning every generic oriented, hence unoriented, line
+identically. Lemma~\ref{lem:descent} excludes it. Thus \(r=0\) in the
+original reduction. Its transformations preserve the line map in the
+phase fraction field, and the resulting equality of formal series
+follows by injectivity into that field. Equation~\eqref{eq:unfold}
+now gives the assertion.
+\end{proof}
+
+\section{Positive flights and point imaging}\label{sec:positive}
+
+\begin{lemma}[Unfolding the flights]\label{lem:unfold}
+In \eqref{eq:unfold}, let \(\widetilde u_a\) be the velocity just
+after \(\widetilde P_a\). Then
+\begin{equation}\label{eq:length}
+ \widetilde P_{a+1}-\widetilde P_a
+    =\widetilde\ell_a\widetilde u_a,\qquad
+ \widetilde\ell_a=\sum_{j=i_a}^{i_{a+1}-1}\ell_j
+       \quad(1\le a<s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start the segment at \(P_{i_a}\) with parameter zero. On reaching a
+plane at parameter \(\tau\), the reflected parametrization is the
+affine reflection of the entire incoming parametrization, since the
+plane fixes the point at \(\tau\) and takes the incoming velocity to
+the outgoing one. An isometry takes \(X+t u\) to \(gX+t\,\dd g\,u\)
+with the same signed \(t\). Successively undoing all planes in
+\(\mathcal H_a\) therefore places the endpoint \(F_a^{-1}P_{i_{a+1}}\)
+at the sum of the displayed parameters on the original straight line.
+Apply \(g_a^{-1}\) and use \(g_{a+1}=F_a g_a\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(2)}]
+By part~(1) the unfolded word has identity line map, since its last
+line is \(g_s^{-1}F_s^{-1}L_q=h_W^{-1}L_q=L_0\) if \(s>0\).
+One transverse reflection changes the direction. For \(s\ge2\) use
+\(\widetilde u_s=u_0\) and telescope \eqref{eq:action} to get
+\begin{align*}
+ \widetilde{\A}
+ &=\sum_{a=1}^{s-1}\widetilde\ell_a
+        -u_0\cdot(\widetilde P_s-\widetilde P_1)\\
+ &=\sum_{a=1}^{s-1}\widetilde\ell_a(1-u_0\cdot\widetilde u_a)
+ \ \ge\ \tfrac12\widetilde\ell_1|u_0-\widetilde u_1|^2>0
+\end{align*}
+at the reference ray, by \eqref{eq:length} and transversality.
+This contradicts \cite[Theorem~B]{PW}. Hence \(s=0\).
+
+For the Cartan--Dieudonn\'e lower bound, the orthogonal complement of
+the span of the \(q\) normals is fixed pointwise by \(O\).
+Thus \(\rank(I-O)\) is at most the dimension of that span. The cases
+\(O=-I,I\) follow, since one reflection has determinant \(-1\) and
+\(O=I,t=0\) would give an identity with the same strictly positive
+action calculation on the original path. An equality \(Ou=\pm u\)
+as a formal series forces \(O=\pm I\) by the value and first derivatives
+on the sphere. Orthogonal coordinate planes and two distinct parallel
+planes attain the two counts, by choosing rays hitting the former in
+strict order or traversing the gap between the latter.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(3)}]
+We give the equal-index Bruns--Carath\'eodory argument for absolute
+instruments (see \cite[\S4.2.1]{BW}). Write the transmitted direction
+as \(v(P,u)\). At fixed \(P\) the restriction of the line map to a
+pencil is an immersion, so the directions of the image pencil vary
+with rank \(m\). Indeed the foot of an image line is \(\pi_v F(P)\).
+Two nonparallel image lines thus recover \(F(P)\) smoothly near any
+chosen object point, by solving a nonsingular two-coordinate system
+for their intersection parameters.
+
+On the incidence space \((P,u)\) symplecticity gives
+\(\dd P\wedge\dd u=\dd F\wedge\dd v\), with componentwise summation.
+Evaluating on an object displacement and a direction displacement
+gives \((\dd F)^T\partial_u v\,\eta=\eta\) for \(\eta\perp u\).
+Integration on a connected angular patch yields
+\((\dd F)^T v=u+c(P)\). The differences of directions in an open
+spherical patch span \(\R^d\), so \(\dd F\) is invertible. The identity
+\[
+ (u+c)^T(\dd F)^{-1}(\dd F)^{-T}(u+c)=1
+\]
+extends from the patch to the connected unit sphere by real analyticity.
+Subtracting the equations at \(u,-u\) gives \(c=0\), and polarization
+then makes \(\dd F\) orthogonal. Differentiating
+\(F_i\cdot F_j=\delta_{ij}\) for \(F_i=\partial_i F\) gives
+\(2F_{ij}\cdot F_k=\partial_i(F_j\cdot F_k)+
+\partial_j(F_i\cdot F_k)-\partial_k(F_i\cdot F_j)=0\).
+Thus \(F(P)=OP+t\) locally and \(v=Ou\). These incident pairs project
+openly to line space. Part~(2) gives formal flatness at every hit there.
+The contact maps are submersions, so the normal has zero differential
+throughout each illuminated patch and is constant on each connected
+piece. This proves planarity.
+\end{proof}
+
+\section{A uniform test on finite jets}\label{sec:order}
+
+In a fiber chart the condition that no derivative containing a fiber
+increment occurs through order \(j\) says that the \(j\)-jet factors
+through the direction projection. This is independent of fiber chart,
+by substitution of Taylor polynomials in both directions. At infinite
+order it is exactly \eqref{eq:af}. Applying Theorem~\ref{thm:main}(2)
+to the Taylor series of the smooth branch proves
+Theorem~\ref{thm:order}(1).
+
+\subsection{Polynomial equations}
+
+We adapt \cite[Appendix~A]{PW}. Choose a last coordinate with
+\(u_{0,d}\ne0\). Write \(a\) for the slope and \(b\) for the intercept
+at \(X_d=0\). These are fiber-adapted line coordinates. In the test we
+use independent variables \(s=(s_b,s_a)\in\R^{2m}\) and include
+\(b,a\) among the unknown series. This keeps the differential equations
+autonomous without fixing the central line. In particular we must
+control the fiber derivatives in the actual line chart.
+
+For \(j\ge1\), let \(T_j^{\af}(d,q)\) have as unknowns the real
+coefficients through total degree \(j\) of \(P_1,\ldots,P_q\),
+\(u_0,\ldots,u_q\), \(\ell_1,\ldots,\ell_{q-1}\), \(b,a\), in \(s\).
+Put \(n_i=u_{i-1}-u_i\). Require through degree \(j\)
+\begin{align}
+ u_i\cdot u_i&=1 &&(0\le i\le q),\notag\\
+ P_{i+1}-P_i&=\ell_i u_i &&(1\le i<q),\label{eq:polyeq}\\
+ u_{0,k}&=a_k u_{0,d},\qquad P_{1,k}=b_k+a_k P_{1,d}
+       &&(1\le k\le m).\notag
+\end{align}
+Through degree \(j-1\) require
+\begin{equation}\label{eq:diffeq}
+ n_i\cdot\partial_{s_l}P_i=0,\qquad
+ \dd_s(b,a)=I_{2m},\qquad \partial_{s_{b,k}}u_q=0
+\end{equation}
+for all indicated contacts and coordinates. Thus \(s\) consists of
+increments in \(b,a\) with free constant terms. At zero require
+\begin{gather}
+ u_{0,d}^2>0,\quad \ell_i>0\ (i<q),\quad
+ |n_i|^2>0,\quad \rank\dd_sP_i=m\ (1\le i\le q),\label{eq:polysign}\\
+ \sum_{i=1}^q\sum_{l=1}^{2m}\sum_{1\le h<k\le d}
+  \bigl(n_{i,h}\partial_{s_l}n_{i,k}
+           -n_{i,k}\partial_{s_l}n_{i,h}\bigr)^2>0 .\label{eq:wedgetest}
+\end{gather}
+Use positivity of the sum of squared \(m\)-minors for the lower rank
+bound. The normal equations give the upper bound. All constraints are
+polynomial over \(\Q\).
+
+For an actual branch write \(n_i=\lambda_i\nu_i\) with \(\nu_i\) unit
+and \(\lambda_i\ne0\). Differentiating, the term
+\((\partial_{s_l}\lambda_i)\nu_i\) drops out of the exterior product.
+Since \(\partial_{s_l}\nu_i\perp\nu_i\),
+\begin{equation}\label{eq:wedge}
+ |n_i\wedge\partial_{s_l}n_i|^2
+   =\lambda_i^4|\partial_{s_l}\nu_i|^2
+   =|n_i|^4\,|S_i(\partial_{s_l}P_i)|^2 .
+\end{equation}
+The position derivatives span the tangent plane. Thus
+\eqref{eq:wedgetest} is equivalent to nonzero shape operator at some
+hit. In particular, if all mixed derivatives in part~(2) through order
+\(j\) vanish, the Taylor polynomials of the branch solve this system.
+The reflection rule differentiates a graph once, so \(C^{j+1}\)
+regularity suffices by successive implicit solution and composition.
+
+\subsection{Termination of the search}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}\textup{(2)}]
+First a simultaneous real formal solution is impossible. For each \(i\)
+take \(m\) independent coordinates \(X\) of \(P_i\) and complete them
+to formal coordinates \((X,Y)\) in the source. The normal component
+of \(n_i\) in the remaining target coordinate is a unit, since otherwise
+at zero its annihilation of \(\dd P_i\) would force \(n_i=0\).
+The equations \(n_i\cdot\partial_Y P_i=0\) now show that the remaining
+coordinate depends only on \(X\). This gives a formal graph with normal
+\(n_i\). The unit equations give
+\(u_{i-1}\cdot n_i=|n_i|^2/2\), proving both transversality and the
+reflection law. By uniqueness of the implicit intersections this is the
+formal path of the graphs on the full input chart. It satisfies
+\eqref{eq:af} by \eqref{eq:diffeq}, yet \eqref{eq:wedge} gives a
+nonflat hit, contradicting Theorem~\ref{thm:main}(2).
+
+Suppose now that \(T_j^{\af}\) is feasible at unbounded orders. Choose
+solutions along a sequence of orders tending to infinity and pad unused
+coefficients by zero. Enumerate all rational polynomials in the countably
+many coefficient slots. For each in turn pass to an infinite subsequence
+with constant sign in \(\{-1,0,1\}\), then take a diagonal subsequence.
+Modulo eventual equality the ring of polynomial expressions on this
+subsequence is an ordered domain. Indeed a nonzero expression eventually
+has a fixed strict sign and signs multiply. In its ordered fraction field
+\(K_0'\) the coefficient slots define series solving every equality
+exactly, since each fixed coefficient constraint is eventually satisfied.
+The strict tests at zero remain strict.
+
+Take \(K=\Frac K_0'[[s]]\) with the coordinate derivations, ordered by
+positive infinitesimal variables in an iterated Laurent series field.
+Every series with strictly positive constant term is positive there.
+Apply Lemma~\ref{lem:spec} to the tuple of unknown series with the
+expressions in \eqref{eq:polysign}--\eqref{eq:wedgetest} as strict tests
+on their differential expressions in \(K\). Formula~\eqref{eq:tay}
+preserves the autonomous differential equations and realizes the signs
+at the new zero. This would give the impossible simultaneous real solution.
+
+Test \(T_1^{\af},T_2^{\af},\ldots\) for real feasibility by effective
+quantifier elimination for real closed fields (Tarski--Seidenberg).
+Return the first infeasible index as \(\Naf(d,q)\). The preceding
+argument proves termination. This specifies an integer without an
+estimate of the cost of finding it.
+
+Finally set \(N=\Naf(d,q)\) and \(G=u_q-Ou_0\). The derivative just
+obtained contains a fiber derivative, so the same component of \(G\)
+has a nonzero derivative of that order \(k\le N\). The associated
+homogeneous polynomial is nonzero, giving a pure directional derivative
+of order \(k\) nonzero at the point. Choose a box in these coordinates
+where its absolute value is at least \(\lambda>0\). Finitely many such
+boxes suffice on \(K_0\). On a parallel interval in a box let the set
+where the scalar component has absolute value \(\le\varepsilon\) have
+length \(l>0\). Choose \(k+1\) points there at mutual distances at
+least \(l/(2k+2)\), since \(k\) excluded intervals of twice that radius
+cannot cover the set. The leading coefficient of the interpolating
+polynomial, by the Lagrange formula, has modulus at most
+\((k+1)\varepsilon((2k+2)/l)^k\). Applying Rolle's theorem \(k\) times
+to the interpolation error gives
+\[
+ \lambda\le k!(k+1)\varepsilon((2k+2)/l)^k .
+\]
+Hence \(l=O(\varepsilon^{1/k})\). Integrating over transverse slices
+with bounded smooth density proves \eqref{eq:sub}. The constant can
+depend on the compact regular branch and \(O\).
+\end{proof}
+
+\section{Exceptional sets of rays and observers}\label{sec:measure}
+
+Each finite sequence of patches gives countably many local branches.
+Indeed the space of tuples of a line and its specified finite list
+of contacts is second countable as a subspace of a finite product.
+At a regular tuple the implicit function theorem gives a branch on
+an open line chart, and a countable subcover suffices. Positivity
+persists after shrinking. We can ignore first-hit restrictions on
+these enlarged charts, so accumulating pieces of the obstacle do not
+require local finiteness. There are only countably many finite words.
+In the coordinates \((x_\perp,u)\) the measure is
+\(\dd x_\perp\,\dd\sigma(u)\), with Euclidean measure on \(u^\perp\)
+and spherical area \(\sigma\). Indeed the change to \(p_i\) in
+Lemma~\ref{lem:fiber} has fiber Jacobian equal to the square root of
+the Gram determinant of the sphere chart.
+
+\subsection{Countable direction slices}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}\textup{(3a)}]
+On a chart with a selected hit on \(M\) as in the statement,
+\(P_i^{-1}(\FF(M))\) is null. In submersion coordinates this is
+Fubini's theorem applied to a null subset of \(M\) times the remaining
+variables. Remove these exceptional sets for all the charts.
+
+Recall that a smooth function vanishing on a measurable set has zero
+Taylor series at each density-one point of that set. Otherwise its
+first nonzero homogeneous term is bounded away from zero in absolute
+value on an open set of unit vectors, and the Taylor remainder excludes
+zeros in that cone at all sufficiently small radii.
+
+On each remaining chart define the measurable set
+\[
+ Z=\bigcap_{|\alpha|\ge1}\{(b,a):\partial_b^\alpha u_q(b,a)=0\}
+                 \ \setminus\ P_i^{-1}(\FF(M)).
+\]
+If it had positive measure, at a full-dimensional density point in \(Z\)
+the preceding observation applied to all the displayed derivatives would
+give \(\partial_a^\beta\partial_b^\alpha u_q=0\) for all
+\(|\alpha|\ge1,\beta\). This contradicts part~(1). Thus all the sets
+\(Z\) are null.
+
+Now fix a direction \(a\). For each of the countably many output values
+in the question, take its level set on each chart's fiber. At almost
+every point of this level set all positive-order fiber derivatives
+vanish by the same density argument in \(m\) variables. Hence outside
+the countable union of the null sets already removed and the sets \(Z\),
+the given measurable set has null sections for almost every \(a\).
+Fubini gives the assertion. This order of taking the two density
+arguments also works without a measurable enumeration of the outputs.
+For each fixed orthogonal law its whole solution set on the enlarged
+charts is measurable.
+
+For an incident direction \(v\), the longitudinal component of resistance
+in the incoming convention is, up to a positive normalization,
+\[
+ \int_{D_v}(1-v\cdot u_{\rm out}(x,v))\,\dd x
+   =\tfrac12\int_{D_v}|v-u_{\rm out}(x,v)|^2\,\dd x ,
+\]
+where \(D_v\subset v^\perp\) is the incident cross section. Zero
+resistance therefore requires \(u_{\rm out}=v\) almost everywhere on
+\(D_v\). The same implication with \(-v\) is the definition of exact
+retroreflection. For either law the null chart union has null fibers
+outside a single spherical null set. Since \(|D_v|>0\), this proves
+both direction assertions.
+\end{proof}
+
+\subsection{Hypersurface covers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}\textup{(3b)} and the ray assertion of \textup{(4)}]
+For part~(3b), at each zero of \(G=u_q-Ou_0\) under consideration
+some component \(g\) has a nonzero derivative by part~(1). Choose
+a minimal such order for that component and write the index as
+\(\gamma+e_j\). The point belongs to
+\begin{equation}\label{eq:strata}
+       \{\partial^\gamma g=0,\quad
+                     \partial_j\partial^\gamma g\ne0\}.
+\end{equation}
+This is a smooth hypersurface by the implicit function theorem. All
+choices are countable. Smooth coordinate graphs are locally Lipschitz,
+giving dimension at most \(2m-1\) and zero \(2m\)-dimensional measure.
+For \(d=2\) the scalar condition is the union of the two rotation laws
+through angles \(\pm\arccos c\), with repetitions allowed at the endpoints.
+
+For part~(4) use the difference of the full line map and the identity
+in a common chart near a returning ray. An identically zero Taylor
+series would contradict \cite[Theorem~B and \S18.5]{PW}, since for
+\(q\ge2\) the action at this ray is
+\[
+    \sum_{i=1}^{q-1}\ell_i(1-u_0\cdot u_i)
+          \ \ge\ \tfrac12\ell_1|u_0-u_1|^2>0 .
+\]
+For \(q=1\) return is impossible. Formula~\eqref{eq:strata} and the
+countable charts give the claim even on flat patches, as in
+\cite[\S18.4]{PW}. The direction assertion follows again by disintegration
+over the sphere, omitting lines that never hit the obstacle.
+\end{proof}
+
+\subsection{Pencils through an arbitrary set of observers}
+
+\begin{proof}[Completion of Theorem~\ref{thm:order}\textup{(4)}]
+Let \(H\) be the countable union of Borel hypersurface patches just
+obtained, and put \(\Lambda(P,u)=(\pi_u P,u)\). It is a submersion.
+We claim that the set of points
+\[
+ E_H=\{P:\sigma\{u:\Lambda(P,u)\in H\}>0\}
+\]
+lies in a countable union of Lipschitz graphs of dimension \(m\).
+
+For one defining function \(h\) of one patch put \(f=h\circ\Lambda\).
+At a zero its differential is nonzero. For a point with positive
+angular section in this patch, at a density point of that section
+\(\partial_u f=0\), so some \(\partial_{P_j}f\ne0\).
+Take countably many bounded product boxes in \(P,u\) on which that
+derivative has constant sign and magnitude at least \(\lambda>0\),
+and the other position derivatives have norm at most \(C\).
+In the angular factor choose a ball \(B\) from a countable basis in
+local coordinates such that more than half of \(B\) consists of zeros
+for this \(P\). This is possible by density and approximation of a
+small ball by basis balls. Two points \(P,P'\) in the same position
+box satisfying this last condition for the same \(B\) have a common
+zero direction. Holding it fixed and varying first coordinate \(j\)
+and then the others gives
+\[
+     \lambda |P_j-P'_j|\le C |P_{\widehat j}-P'_{\widehat j}| ,
+\]
+where the hat deletes a coordinate. These points form a Lipschitz
+graph on a subset of \(\R^m\), extendible to the whole space, for
+example by the infimum of the cones of slope \(C/\lambda\) based at
+the given values. Countable choices prove the claim.
+
+Every observer in the statement lies in \(E_H\), since almost every
+direction in a positive-measure hitting set gives a return. We show
+that even the family of all lines through \(E_H\) is null. On any one
+of the graphs \(P=P(y)\) just constructed, Rademacher's theorem gives
+differentiability at almost every parameter \(y\).
+For each such point the directions tangent to the graph have spherical
+measure zero. At a nontangent direction the map \((y,u)\mapsto\Lambda(P(y),u)\)
+has full rank, since its position derivative is the projection of the
+tangent plane onto \(u^\perp\). The inverse image of the null set \(H\)
+on the full-rank locus has measure zero. To see this, cover the differentiability
+points with invertible derivative by countably many sets on which the
+map has a Lipschitz inverse. Indeed bound the least singular value below
+by \(1/n\) and the linear approximation error by \(|h|/(2n)\) for
+all increments \(|h|<1/k\), then divide into sets of diameter \(<1/k\).
+Thus by Fubini almost every graph parameter has null angular section
+in \(H\). Those in \(E_H\) form a null parameter set, whose product
+with the whole sphere still has null image by local Lipschitz continuity.
+Taking the countable union proves the claim.
+\end{proof}
+
+\section{Signed travel and mirrors with many flat points}\label{sec:signed}
+
+\subsection{Inserting a curved mirror and its image}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}\textup{(1)}]
+Choose \(P\in M\) and a transverse outgoing unit vector \(v\) at \(P\).
+The entering velocity is its tangent reflection. For prescribed planes
+exclude directions parallel to any successive plane after propagation,
+a finite union of proper great spheres. Each signed intersection is
+then unique. Put \(h(X)=OX+t\). Starting the parametrization at \(P\),
+after the planes it reads
+\[
+       h(P+\tau v)=h(P)+\tau Ov .
+\]
+The last plane was reached at \(\tau=\ell_1+\cdots+\ell_k\).
+Choose the hit \(h(P)\) on \(h(M)\) by travelling \(-\tau\).
+It is transverse by equivariance. Reflection there undoes the
+conjugated initial reflection, so the full line map is \(h_*\) and
+the sum of flights is zero. The data \(P,v\) are local line coordinates,
+so this holds on an open branch.
+
+Here is the precise freedom to impose positivity before that last hit.
+For \(h\ne\Id\) choose a curved point with \(h(P)\ne P\), possible
+since the fixed set is contained in a proper affine subspace. Factor
+\(O\) into linear reflections. For completeness, reflecting \(Oe\)
+to \(e\) for a unit vector moved by \(O\), using normal \(Oe-e\),
+reduces the problem to \(e^\perp\), so induction suffices. Choose \(v\)
+transverse throughout, with
+\((h(P)-P)\cdot Ov<0\), an open hemisphere condition.
+Place the reflecting planes with these normals at successive small
+positive distances along the propagated ray. Their product \(h_0\)
+has linear part \(O\), and \(h_0(P)\to P\) as the distances tend to
+zero, since in the limit all planes pass through \(P\).
+Thus \(t'=h(P)-h_0(P)\) satisfies \(t'\cdot Ov<0\).
+Complete the word by two parallel planes of normal \(e=t'/|t'|\).
+Place the first a positive flight farther on, and the second at
+offset \(|t'|/2\) in direction \(e\) from the first. After reflection
+the \(e\)-component is positive, so the second flight is positive too.
+Their product is translation by \(t'\), as required. This works also
+for a pure translation starting with the empty orthogonal factorization.
+
+For \(h(X)=2C-X\), take coordinate planes through \(C\) in an
+orthonormal frame with every component of \(P-C\) nonzero. Aim each
+velocity component toward its plane and choose their magnitudes so the
+crossing times \(|P_j-C_j|/|v_j|\) are distinct, avoiding tangency
+to \(M\). Earlier reflections leave the remaining times unchanged.
+All strict conditions persist on open sets. For \(h=\Id\) a nonempty
+positive initial list would have endpoint \(P+\tau v\) after total
+length \(\tau>0\). Equality in the triangle inequality would make
+every positive segment parallel to \(v\) with the same orientation.
+The final velocity \(v\) would then contradict transversality at the
+last plane. Thus the signed identity holds universally, while this
+particular sign pattern has a genuine exception.
+\end{proof}
+
+\subsection{A smooth function flat on a large Cantor set}
+
+Remove from every surviving interval at stage \(n\ge1\) its middle
+open interval of length \(4^{-n}\), starting with \([0,1]\). The
+Smith--Volterra--Cantor set \(K\) left over has measure
+\(1-\sum_{n\ge1}2^{n-1}4^{-n}=1/2\). The \(2^n\) equal remaining
+intervals have length \(L_n=2^{-n-1}(1+2^{-n})\), tending to zero,
+so \(K\) has empty interior. We need the one-sided estimate
+\begin{equation}\label{eq:density}
+ |[0,r]\setminus K|=O(r^2)\quad(r\downarrow0).
+\end{equation}
+Indeed for \(L_{n+1}<r\le L_n\) all later gaps in the leftmost
+level-\(n\) interval have total length \(L_n-2^{-n-1}=2^{-2n-1}\).
+
+Let \(\eta(t)=\exp(-1/(t(1-t)))\) for \(0<t<1\) and zero elsewhere.
+Its derivatives vanish at the endpoints, since exponential decay
+dominates every power of the reciprocal distance. On a removed gap
+\(I=(a,a+L)\) use the bump
+\[
+       \psi_I(x)=e^{-1/L}\eta((x-a)/L).
+\]
+The sum over all gaps converges with every derivative uniformly, since
+the order \(p\) norms sum to at most
+\(\|\eta^{(p)}\|_\infty\sum_{n\ge1}2^{n-1}4^{np}e^{-4^n}<\infty\).
+Extend it on \(x<0\) by \(e^{-1/x^2}\) and on \(x>1\) by
+\(e^{-1/(x-1)^2}\). Multiply by an arbitrarily small positive constant.
+The resulting Whitney function \(\psi\) has bounded first derivative,
+zero set exactly \(K\), and all derivatives zero there. It is analytic
+and nonaffine on each complementary interval. Hence \(\psi''\ne0\)
+on a dense open set. A sum of copies in independent variables likewise
+has a nonzero Hessian on a dense open set, and every point of \(K^m\)
+is formally flat on its graph.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}\textup{(2)}]
+Put \(f(y)=\sum_{j=1}^m\psi(y_j)\). On the graphs
+\(X_d=f(y)\) and \(X_d=1+f(y)\) prescribe contacts
+\((a,0),(b,1)\) with \(a,b\in K^m\). The middle direction is the
+normalization of \((b-a,1)\), and reflection at either end changes
+only its last component. Thus the outgoing and incoming directions
+are equal. The parametrization by \(a,b\) has positive-measure image
+on line space. Indeed the incoming line has intercept \(a\) at height
+zero and slope \(a-b\), an invertible linear coordinate change. The
+chords meet neither graph in between if
+\(\|\nabla f\|_\infty\sqrt m<1\), since height minus \(f\) increases
+strictly along them. One may take small separate patches about two
+distinct density points of \(K^m\). The incoming continuation above
+the lower hit has horizontal displacement opposite to \(b-a\), and
+the outgoing continuation below the upper hit moves in direction
+\(b-a\). Thus by choosing the patches separated in one such horizontal
+coordinate these continuations miss the other patch. The same slope
+bound excludes a second hit on their own patch.
+
+For retroreflection use the \(d\) graphs
+\begin{equation}\label{eq:cantor}
+      X_j=\sum_{k\ne j}\psi(X_k),\qquad 1\le j\le d .
+\end{equation}
+In higher dimensions the remaining coordinates at successive impacts
+are constrained, so choosing independent points of \(K^m\) at the first
+two hits would not suffice. Choose unit \(v\) on a small open spherical
+patch with \(v_j>\kappa>0\) for every \(j\). With \(t_1=0\) and
+\(t_j=\rho a_j\) for \(2\le j\le d\), let \(a_j\) vary independently
+in \((2j,2j+1)\), and put \(a_1=0\). The corner trajectory is
+\[
+      X_j(t)=v_j|t-t_j|,\qquad 1\le j\le d .
+\]
+At each \(t_i\) require \(v_j\rho|a_i-a_j|\in K\) for all \(j\ne i\).
+For a fixed ordered pair and fixed \(v\), vary one of the free
+\(a\)'s in that difference, holding the others fixed. The absolute
+slope is at least \(\kappa\rho\) and the range is in
+\([0,(2d+1)\rho]\). By \eqref{eq:density} the excluded length is
+\(O_d(\rho/\kappa)\). Fubini and the finite union bound leave positive
+product measure for small \(\rho>0\). The incoming velocity is \(-v\)
+and its intercept on \(X_1=0\) has coordinates
+\((v_j\rho a_j)_{j\ge2}\), with Jacobian
+\(\prod_{j=2}^d (\rho v_j)\) in the free \(a\)'s. This is a regular
+line chart, giving positive Liouville measure.
+
+At the indicated times the points and tangent planes agree with those
+of the coordinate mirrors. For \((d-1)\|\psi'\|_\infty<\kappa\),
+the left side of \eqref{eq:cantor} minus the right side along the
+trajectory decreases strictly before \(t_j\) and increases strictly
+after \(t_j\), on each smooth segment and hence across the other
+corners by continuity. Its only zero is \(t_j\). The hits are transverse,
+in order, with positive flights, and the exit velocity is \(v\).
+\end{proof}
+
+\section{Sharpness for bounded exterior obstacles}\label{sec:examples}
+
+An open spherical mirror suffices for the direction calculation. To
+obtain exterior billiards we first close the back and rim without
+introducing an infinitely flat point. Write \(X=xa+y\) for a fixed
+unit axis \(a\) and \(y\perp a\).
+
+\begin{lemma}[A solid with a spherical inner face]\label{lem:cap}
+For \(0<r_0<r_1<R\) there is a compact smooth solid in
+\[
+ \{|y|\le r_1,\ x\ge f(y)\},\qquad f(y)=\sqrt{R^2-|y|^2},
+\]
+whose boundary agrees on its inner side with \(x=f(y)\) for
+\(|y|\le r_0\) and has \(\FF=\varnothing\).
+\end{lemma}
+\begin{proof}
+Choose \(\delta>0\), \(b=r_0^2\), \(B=r_1^2\) and \(A>0\). Put
+\[
+ h(s)=
+ \begin{cases}
+ 0,&s\le b,\\
+ \delta^2\exp\bigl(A/(B-b)-A/(s-b)\bigr),&s>b .
+ \end{cases}
+\]
+Take the solid defined in \(|y|<R\) by
+\begin{equation}\label{eq:solid}
+      (x-f(y)-\delta)^2+h(|y|^2)\le\delta^2 .
+\end{equation}
+It lies in the indicated closed region because \(h\) increases strictly
+past \(b\) and \(h(B)=\delta^2\). Where \(x=f+\delta\) on the boundary
+one has \(|y|=r_1\) and \(h'(B)>0\), giving a regular rim. Elsewhere
+the \(x\)-derivative is nonzero. On \(|y|\le r_0\) both sheets have
+spherical jets, since all positive derivatives of \(h\) vanish at \(b\).
+On \(|y|>r_0\) the boundary is real analytic, including at the rim.
+Each connected component of that part approaches a spherical sheet
+at \(|y|=r_0\), by the two roots
+\(x=f+\delta\pm\sqrt{\delta^2-h}\) for \(|y|<r_1\).
+An infinitely flat point would force a planar germ there by analyticity
+and then a plane on the whole component by continuation, contradicting
+the limiting spherical second form.
+
+In fact for \(d\ge3\) we can keep the shape operator nonzero everywhere.
+Choose \(A\) large enough that
+\(h''/h'=A/(s-b)^2-2/(s-b)>1/(2(R^2-B))\) on \(b<s<B\).
+In the open collar use \(s=|y|^2\) and write a sheet as \(x=g(s)\).
+Its angular Hessian eigenvalue is \(2g'(s)\). The upper sheet has
+\(g'<0\). On the lower sheet
+\(2g'=h'/\sqrt{\delta^2-h}-1/\sqrt{R^2-s}\).
+At equality of the two terms the logarithmic derivative of the first
+exceeds that of the second by the choice of \(A\), so \(g''>0\)
+and the radial Hessian eigenvalue \(2g'+4sg''\) is nonzero. At the rim
+the Hessian of the left side of \eqref{eq:solid} in the axial tangent
+direction is 2. In dimension two the rounded edge may have inflections.
+The finite-order conclusion above suffices there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}\textup{(3)}]
+Fix orthonormal vectors \(e_1,e_2\), and compute in their oriented plane.
+A central reflection preserves the signed angular momentum
+\(X_1u_2-X_2u_1\) (here subscripts denote components), since the
+change of velocity is radial. It also preserves the plane of motion.
+Use polar angles measured from \(e_1\). At a contact of polar angle
+\(\theta\), reflection takes velocity angle \(\varphi\) to
+\(2\theta+\pi-\varphi\) modulo \(2\pi\), by reflection in the tangent.
+
+\smallskip\noindent\emph{A bowl giving retroreflection.}
+Take \(R=1\), \(a=-e_1\) and \(1/\sqrt2<r_0<r_1<1\) in
+Lemma~\ref{lem:cap}. Enter with direction \(-e_1\) and foot \(ce_2\),
+\(0<c<1\). Put \(\alpha=\arcsin c\), \(s=\sqrt{1-c^2}\).
+The left spherical hit is \(P_1=-s e_1+ce_2\).
+Here \(u_0\cdot P_1=s\), hence \(u_1=u_0-2sP_1\),
+\(P_1\cdot u_1=-s\) and the next spherical hit is
+\(P_2=P_1+2s u_1\). At \(c=1/\sqrt2\) this gives
+\[
+   u_1=-e_2,\qquad P_2=-s e_1-ce_2,\qquad u_2=e_1.
+\]
+Both contacts are interior to the prescribed face. The open chord lies
+inside the unit ball, and on the entering and leaving half-lines the
+axial coordinate is strictly less than \(f(\pm ce_2)=s\) except at
+contact. Thus no part of the solid blocks either half-line.
+For nearby \(c\) each incident velocity at the sphere has angle
+\(\alpha\) ahead of the radius, since its radial component is positive
+and the signed momentum is \(c\). Each turn is therefore
+\(\pi-2\alpha\). The output angle is
+\(\pi+2(\pi-2\alpha)\), giving
+\[
+       |\partial_c u_2|=4/\sqrt{1-c^2}=4\sqrt2
+             \quad\text{at }c=1/\sqrt2 .
+\]
+
+\smallskip\noindent\emph{A ball and a cap giving zero deflection.}
+Use the closed unit ball and \eqref{eq:solid} with \(R=2\),
+\(a=e_2\), \(0<r_0<r_1<\sqrt{4-1.8^2}\). The cap is disjoint from
+the ball and lies in \(X\cdot e_2>1.8\). Enter with direction \(e_1\)
+and foot \(ce_2\). Put
+\[
+ \alpha=\arcsin c,\quad \beta=\arcsin(c/2),\quad
+ s=\sqrt{1-c^2},\quad S=\sqrt{4-c^2}.
+\]
+The signed momentum is \(-c\). At \(P_1=-s e_1+ce_2\) the radius
+angle is \(\pi-\alpha\) and the reflected angle is
+\(\varphi_1=\pi-2\alpha\). Since \(P_1\cdot u_1=s\), the first
+positive time to radius two is \(S-s\). At that hit \(P_2\) the
+radius angle is \(\theta_2=\varphi_1+\beta\) by the momentum and the
+outward radial sign. The new angle is
+\(\varphi_2=\varphi_1-\pi+2\beta\) and \(P_2\cdot u_2=-S\).
+The two times to radius one are \(S\pm s\). At the first,
+\(P_3\cdot u_2=-s\), so \(\theta_3=\varphi_2+\pi-\alpha\).
+The final velocity angle modulo \(2\pi\) is therefore
+\begin{equation}\label{eq:zeroangle}
+       \varphi_3=\pi-4\alpha+2\beta .
+\end{equation}
+For \(\alpha>\pi/4\), the equation \(2\alpha-\pi/2=\beta\)
+is equivalent, by taking sines in \((0,\pi/2)\), to
+\(2c^2-1=c/2\). Its positive root
+\[
+       c^*=\frac{1+\sqrt{33}}8\in(1/\sqrt2,1)
+\]
+gives \(\theta_2=\pi/2,\ \theta_3=\alpha\).
+Thus \(P_2=2e_2\) lies inside the face, \(P_3=s e_1+c^*e_2\)
+and the final line is the initial oriented line. Both open segments
+have radii strictly between one and two, increasing on the first and
+decreasing on the second by the radial scalar products above.
+The entering and leaving half-lines at height \(c^*<1\) miss the cap
+and stay outside the ball. The incidence scalars have nonzero absolute
+values \(s,S/2,s\). Differentiating \eqref{eq:zeroangle} gives
+\[
+  |\partial_c u_3|_{c=c^*}
+      =\frac4{\sqrt{1-(c^*)^2}}-\frac2{\sqrt{4-(c^*)^2}}>0 .
+\]
+
+In each example keep the obstacle fixed. Nearby ordered orthonormal
+frames \((e'_1,e'_2)\) and nearby \(c\) give the same itinerary.
+Indeed the hits are transverse in the interior of the round faces,
+compact subsegments away from them have positive clearance, and the
+unbounded tails stay outside a common bounding ball after a uniform
+parameter time. The central computations thus hold in each nearby
+frame. The map \((e'_1,e'_2,c)\mapsto(ce'_2,\pm e'_1)\) gives line
+coordinates for \(c>0\), with inverse by normalizing the foot and
+reading off the direction. Fixing \(c\) at the stated value leaves
+\((d-1)+(d-2)=2d-3\) parameters and the calculated derivative is
+nonzero transverse to this family. Theorem~\ref{thm:order}(3b) gives
+the matching upper bounds.
+\end{proof}
+
+\paragraph{Reproducibility.}
+The accompanying script \texttt{verify/verify.py} uses symbolic and
+numerical checks. Test~1 treats the planar fiber formula and the
+four-block identity, with numerical trials in dimensions two and three.
+Test~2 checks representative dual-form, wedge and moving-reflection
+identities. Test~3 traces signed cancellations in two and three
+dimensions. Test~4 checks a planar mixed derivative, the normal wedge
+formula in three dimensions and sample reflection ranks. Test~5 traces
+the spherical itineraries in dimensions two through four and checks
+finite Cantor stages and planar endpoint rays. Its finite bump scaling
+is used only for these samples. The smooth limit above uses
+\(e^{-1/L}\). The general reduction, termination and measure arguments
+are analytic proofs independent of these tests.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{AP}
+A. Aleksenko and A. Plakhov,
+\href{https://doi.org/10.1088/0951-7715/22/6/001}{\emph{Bodies of zero resistance and bodies invisible in one direction}},
+Nonlinearity \textbf{22} (2009), no.~6, 1247--1258.
+
+\bibitem{BKMP}
+P. Bachurin, K. Khanin, J. Marklof and A. Plakhov,
+\href{https://doi.org/10.3934/jmd.2011.5.33}{\emph{Perfect retroreflectors and billiard dynamics}},
+J. Mod. Dyn. \textbf{5} (2011), no.~1, 33--48.
+
+\bibitem{BFG}
+M. Bialy, C. Fierobe, A. Glutsyuk, M. Levi, A. Plakhov and S. Tabachnikov,
+\href{https://doi.org/10.1007/s40598-022-00198-y}{\emph{Open problems on billiards and geometric optics}},
+Arnold Math. J. \textbf{8} (2022), nos.~3--4, 411--422.
+
+\bibitem{BW}
+M. Born and E. Wolf,
+\href{https://doi.org/10.1017/CBO9781139644181}{\emph{Principles of Optics}},
+Cambridge University Press, Cambridge, 1999.
+
+\bibitem{PW}
+Q. Peng and P. Wu,
+\emph{Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Euclidean Billiards},
+Preprint, Zenodo, December 2026,
+\url{https://doi.org/10.5281/zenodo.25222946}.
+
+\bibitem{Pl}
+A. Plakhov,
+\href{https://doi.org/10.3934/dcds.2011.30.1211}{\emph{Mathematical retroreflectors}},
+Discrete Contin. Dyn. Syst. \textbf{30} (2011), no.~4, 1211--1235.
+
+\bibitem{PR}
+A. Plakhov and V. Roshchina,
+\href{https://doi.org/10.1007/s10883-019-09443-8}{\emph{Invisibility in billiards is impossible in an infinite number of directions}},
+J. Dyn. Control Syst. \textbf{25} (2019), no.~4, 671--679.
+
+\bibitem{PTT}
+A. Plakhov, S. Tabachnikov and D. Treschev,
+\href{https://doi.org/10.1016/j.geomphys.2016.04.006}{\emph{Billiard transformations of parallel flows: A periscope theorem}},
+J. Geom. Phys. \textbf{115} (2017), 157--166.
+
+\end{thebibliography}
+\end{document}
