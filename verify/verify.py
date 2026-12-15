@@ -1,41 +1,38 @@
-#!/usr/bin/env python3
-"""
-Standalone verification script for:
-  Total Flatness and Isometry Rigidity of Wide-Angle Afocal, Retroreflecting,
-  and Zero-Deflection Smooth Euclidean Billiards (all d >= 2, all q >= 1).
+"""Companion calculations for the paper on total flatness of afocal billiards.
 
-Independently verifies:
-  1. Symplectic linearization of fiber-preserving (afocal) maps on L(R^d) = T*S^{d-1}
-     and exact identity of the 4-block formal translation commutator Z_{w,z} = id
-     in d = 2 (symbolically and numerically) and d = 3 (numerically).
-  2. Inter-block non-confocality of nonlinear quadrics (central & paraboloids, d = 2, 3),
-     orthogonal-cylinder wedge lemma (Prop. 2.3 cross-block => n_A . n_B = 0),
-     and the exact D-stationarity invariant n_A . D(P_A) = n_A . D(s_alpha).
-  3. Exact flat-hyperplane unfolding lemma (sum of positive flights between curved hits
-     remains strictly positive; signed cancellation M1 -> H1..Hk -> h(M1) has sum(l_i)=0,
-     verified explicitly on curved cubic/parabolic mirrors in d = 2 and d = 3!).
-  4. Exact symbolic obstructions for q = 1 and q = 2 curved mirrors in R^2, plus exact
-     polynomial inequality |n ^ d_s n|^2 = |n|^4 |S(d_s P)|^2 for rank(S_i) >= 1 in
-     Appendix A uniform order bound N_af(d, q).
-  5. Sharpness constructions:
-     (a) Concave spherical-cap cavity in d = 2, 3, 4 attaining Hausdorff dimension 2d - 3
-         for BOTH exact retroreflection (q = 2, phi = pi/4) and exact zero deflection
-         (q = 3, phi = pi/3), with nonzero normal derivative d(u_q)/d(phi).
-     (b) Whitney fat-Cantor C^infty mirror pairs in d = 2, 3 having NO flat open subset
-         yet realizing exact retroreflection (u_d = -u_0) and exact zero deflection
-         (u_2 = +u_0) on positive-measure sets of rays, proving optimality of H^{d-1}(F_inf)=0.
-     (c) Signed-flight curved-mirror cancellation M1 -> H1..Hk -> h(M1) realizing exact
-         isometry Phi = h (both O = -I and O = +I, t != 0) with arbitrary curved M1
-         and sum(l_i) = 0, proving positivity of physical flights is essential for Total Flatness.
+Run with Python 3, NumPy (numpy) and SymPy (sympy), with assertions enabled.
+
+1. Planar cotangent ansatz and four-block identity symbolically, plus
+   numerical four-block compositions in dimensions 2 and 3.
+2. Paraboloid and central quadric calculations (d=2,3), a wedge determinant
+   (d=3), and normal D-stationarity for orthogonal cylinders (d=4) and
+   a moving generator of a cone interchanged with a sphere (d=3).
+3. Numerical signed flights for two inversions and a translation. The last
+   root is initialized near the predicted negative sum of the positive flights.
+4. Section 6 one-hit jet calculations illustrating N_af(d,1)=2 in d=2,3,4,
+   the 3D normal wedge polynomial, and sampled reflection ranks in d=2,3,4.
+5. A concave bowl (q=2) and a unit ball with a radius-two cap (q=3).
+   Vary the frame in d=2,3,4 with the obstacles fixed. Check the output
+   lines and finite differences in c. Check ten Smith-Volterra-Cantor
+   stages and planar reflection laws at prescribed endpoints.
+
+These are diagnostics. They do not certify the analytic arguments for
+reduction, termination, clearance, dimension, measure or convergence.
 """
 
 import math
+from bisect import bisect_right
+from decimal import Decimal, localcontext
+
+if not __debug__:
+    raise RuntimeError("Run without -O so assertions execute.")
+
 import numpy as np
 import sympy as sp
 
 
 def test_1_symplectic_and_4block_commutator():
-    print("[Test 1] Symplectic afocal form & 4-block commutator Z_{w,z} = id (d=2, d=3)...")
+    print("[Test 1] Planar cotangent ansatz and four translated blocks")
 
     # --- Symbolic d = 2 ---
     q, p, w1, w2, z1, z2 = sp.symbols("q p w1 w2 z1 z2", real=True)
@@ -47,29 +44,30 @@ def test_1_symplectic_and_4block_commutator():
     def shift_2d(angle, vx, vy):
         return -vx * sp.sin(angle) + vy * sp.cos(angle)
 
-    def Phi_2d(q_in, p_in):
-        return psi.subs(q, q_in), (p_in - Fp.subs(q, q_in)) / psip.subs(q, q_in)
+    # Work on the branch psi'(q) != 0. Translation changes only momentum.
+    def forward(angle, momentum, vx, vy):
+        target = psi.subs(q, angle)
+        shifted = momentum - shift_2d(angle, vx, vy)
+        out = (shifted - Fp.subs(q, angle)) / psip.subs(q, angle)
+        return target, out + shift_2d(target, vx, vy)
 
-    q_out, p_out = Phi_2d(q, p)
-    jac_det = sp.simplify(
-        sp.diff(q_out, q) * sp.diff(p_out, p) - sp.diff(q_out, p) * sp.diff(p_out, q)
-    )
-    assert jac_det == 1, f"Expected det(dPhi)=1, got {jac_det}"
+    def inverse(target, momentum, vx, vy):
+        # Both inverse calls have target psi(q), whose local preimage is q.
+        assert target == psi
+        shifted = momentum - shift_2d(target, vx, vy)
+        return q, sp.expand(shifted * psip + Fp + shift_2d(q, vx, vy))
 
-    # Block 1 + Block 2: Xi_w = Phi^{-1} o (T_w o Phi o T_{-w})
-    p_after_Tw = p - shift_2d(q, w1, w2)
-    q1, p1 = Phi_2d(q, p_after_Tw)
-    p1 = p1 + shift_2d(q1, w1, w2)
-    q2 = q
-    p2 = sp.simplify(p1 * psip + Fp)
-    Delta_w = sp.simplify(p2 - p)
-    assert sp.diff(Delta_w, p) == 0, f"Delta_w depends on p: {Delta_w}"
-
-    # Block 3 + Block 4: (T_z o Xi_w^{-1} o T_{-z})(q2, p2)
-    p3 = p2 - shift_2d(q2, z1, z2)
-    p4 = p3 - Delta_w
-    p5 = sp.simplify(p4 + shift_2d(q2, z1, z2))
-    assert sp.simplify(p5 - p) == 0, f"Z_{{w,z}} != id symbolically in d=2: {p5 - p}"
+    jac = sp.Matrix(forward(q, p, 0, 0)).jacobian([q, p])
+    assert sp.cancel(jac.det() - 1) == 0
+    q1, p1 = forward(q, p, w1, w2)
+    q2, p2 = inverse(q1, p1, 0, 0)
+    delta_w = psip * shift_2d(psi, w1, w2) - shift_2d(q, w1, w2)
+    assert q2 == q and sp.expand(p2 - p - delta_w) == 0
+    assert sp.diff(p2 - p, p) == 0
+    # Compose T_z Phi T_{-z}, then T_{w+z} Phi^{-1} T_{-w-z}.
+    q3, p3 = forward(q2, p2, z1, z2)
+    q4, p4 = inverse(q3, p3, w1 + z1, w2 + z2)
+    assert q4 == q and sp.cancel(p4 - p) == 0
 
     # --- Numerical d = 2 with nonlinear psi and nonlinear F ---
     def psi_num(th):
@@ -112,8 +110,8 @@ def test_1_symplectic_and_4block_commutator():
             wv[0] + zv[0],
             wv[1] + zv[1],
         )
+        assert abs(s[0] - th0) < 1e-13 and abs(s[1] - pp0) < 1e-13
         max_err_2d = max(max_err_2d, abs(s[0] - th0), abs(s[1] - pp0))
-    assert max_err_2d < 1e-13
 
     # --- Numerical d = 3 on T*S^2 with nonlinear psi and nonlinear F ---
     def du_3d(qvec):
@@ -167,384 +165,598 @@ def test_1_symplectic_and_4block_commutator():
         assert np.linalg.norm(s[0] - q0) < 1e-13
         s = T_3d(*Phi_3d(*T_3d(*s, -zv)), zv)
         s = T_3d(*Phi_3d_inv(*T_3d(*s, -(wv + zv))), wv + zv)
+        assert np.linalg.norm(s[0] - q0) < 1e-13 and np.linalg.norm(s[1] - p0) < 1e-13
         max_err_3d = max(max_err_3d, np.linalg.norm(s[0] - q0), np.linalg.norm(s[1] - p0))
-    assert max_err_3d < 1e-13
-    print(f"  PASS: Symbolic d=2 det=1 & Z_{{w,z}}=id; numerical max err d=2: {max_err_2d:.2e}, d=3: {max_err_3d:.2e}")
+    print("  PASS  Symbolic d=2 determinant, fiber shift and four-block identity.")
+    print(f"        30 trials each, max errors d=2 {max_err_2d:.2e}, d=3 {max_err_3d:.2e}.")
 
 
-def test_2_nonconfocality_wedge_and_D_stationarity():
-    print("[Test 2] Non-confocality of shifted quadrics, wedge lemma, & D-stationarity...")
+def test_2_dual_forms_and_stationarity():
+    print("[Test 2] Symbolic dual forms, wedge determinant and moving contacts")
 
-    # 2a. Paraboloid in d=2: 2*(a.n)*(v.n) = gam*(n.n) => v=0 for real a != 0
-    a1, a2, v1, v2, gam = sp.symbols("a1 a2 v1 v2 gam", real=True)
-    n1, n2 = sp.symbols("n1 n2")
-    poly = sp.Poly(2 * (a1 * n1 + a2 * n2) * (v1 * n1 + v2 * n2) - gam * (n1**2 + n2**2), n1, n2)
-    sol = sp.solve(list(poly.coeffs()), [v1, v2, gam])
-    assert sol == {v1: 0, v2: 0, gam: 0}
+    # Paraboloids in the differentiated pencil equation of Section 4.
+    # In d=2 the coefficient matrix is invertible for every nonzero real b.
+    b1, b2, v1, v2, eta = sp.symbols("b1 b2 v1 v2 eta", real=True)
+    x, y, z, c = sp.symbols("x y z c")
+    form = 2 * (b1 * x + b2 * y) * (v1 * x + v2 * y) - eta * (x * x + y * y)
+    coeffs = sp.Poly(form, x, y).coeffs()
+    mat, rhs = sp.linear_eq_to_matrix(coeffs, [v1, v2, eta])
+    assert rhs == sp.zeros(3, 1)
+    assert sp.expand(mat.det() + 4 * (b1**2 + b2**2)) == 0
 
-    # 2b. Paraboloid in d >= 3: symmetric matrix a*v^T + v*a^T has rank <= 2 < d
-    a = sp.Matrix(sp.symbols("a1 a2 a3"))
-    v = sp.Matrix(sp.symbols("v1 v2 v3"))
-    assert sp.simplify((a * v.T + v * a.T).det()) == 0
+    # In d=3 the symmetric matrix on the left is singular.
+    b = sp.Matrix([b1, b2, sp.Symbol("b3")])
+    v = sp.Matrix([v1, v2, sp.Symbol("v3")])
+    assert sp.expand((b * v.T + v * b.T).det()) == 0
 
-    # 2c. Central quadric in d=2,3: dual q2(n, c) = a00*c^2 + 2*(b.n)*c + Q(n) with a00 != 0
-    # Shifted q2(n, c + n.v) has c-linear term 2*(a00*(n.v) + b.n)*c
-    # Comparing q2(n, c + n.v) = alpha*q1(n, c) + beta*(n.n):
-    # degree-2 in c forces alpha = const; degree-1 in c forces a00*(n.v) + b.n = alpha*(b1.n),
-    # which fixes v uniquely (cannot hold for generic v of trdeg d)!
-    c, a00, alpha = sp.symbols("c a00 alpha")
-    q_shift = sp.expand(a00 * (c + v1 * n1 + v2 * n2) ** 2)
-    c1_coeff = sp.Poly(q_shift, c).nth(1)
-    assert sp.simplify(c1_coeff - 2 * a00 * (v1 * n1 + v2 * n2)) == 0
+    # Central case: compare both nonconstant powers of c after the shear.
+    a = sp.Symbol("a", nonzero=True)
+    for d in (2, 3):
+        n = sp.Matrix([x, y, z][:d])
+        shift = c + n.dot(v[:d, :])
+        bn = n.dot(b[:d, :])
+        shifted = sp.Poly(a * shift**2 + 2 * bn * shift + sp.Symbol("C"), c)
+        assert shifted.nth(2) == a
+        assert sp.expand(shifted.nth(1) - 2 * (a * n.dot(v[:d, :]) + bn)) == 0
 
-    # 2d. Orthogonal-cylinder wedge lemma in d=3 (codim F = 2)
-    na1, na2, na3, r1, r2, r3, d1, d2, d3 = sp.symbols("na1 na2 na3 r1 r2 r3 d1 d2 d3")
-    det_cond = sp.Matrix([[0, na1, r1 + d1], [0, na2, r2 + d2], [1, na3, r3 + d3]]).det()
-    assert sp.simplify(sp.diff(det_cond, d1)) == -na2
-    assert sp.simplify(sp.diff(det_cond, d2)) == na1
+    # The 3D wedge test modulo the flat direction e_3.
+    normal = sp.Matrix(sp.symbols("n1:4"))
+    r = sp.Matrix(sp.symbols("r1:4"))
+    delta = sp.Matrix(sp.symbols("d1:4"))
+    wedge = sp.Matrix.hstack(sp.eye(3)[:, 2], normal, r - delta).det()
+    assert [wedge.diff(u) for u in delta] == [normal[1], -normal[0], 0]
 
-    # 2e. Verify D-stationarity formula under reflection R_P(X) = X - 2*(nP.(X-P))*nP
-    # Check both same-block (nP.DP = 0) and cross-block orthogonal cylinder (nA.nP = 0)
-    # Using vectors in R^3:
-    t = sp.symbols("t")
-    nP = sp.Matrix([sp.cos(t), sp.sin(t), 0])  # rotating normal in xy-plane
-    nA = sp.Matrix([0, 0, 1])  # orthogonal cylinder normal along z
-    # Shift P(t) along arbitrary v(t) = (v1(t), v2(t), v3(t))
-    P = sp.Matrix([sp.Function("p1")(t), sp.Function("p2")(t), sp.Function("p3")(t)])
-    Q = sp.Matrix([sp.Function("q1")(t), sp.Function("q2")(t), sp.Integer(5)])  # z=5 stationary
-    Qp = Q - 2 * (nP.dot(Q - P)) * nP
-    nAp = nA - 2 * (nA.dot(nP)) * nP
-    assert sp.simplify(nAp - nA) == sp.zeros(3, 1)
-    assert sp.simplify(nAp.dot(sp.diff(Qp, t))) == 0
-    print("  PASS: Non-confocality (central & paraboloid), wedge lemma, & D-stationarity verified.")
+    # D = d/dt. Use rational coordinates on the unit circle.
+    t = sp.Symbol("t", real=True)
+    U, V = (1 - t**2) / (1 + t**2), 2 * t / (1 + t**2)
+    assert sp.cancel(U**2 + V**2 - 1) == 0
+
+    def zero(vector):
+        assert all(sp.cancel(entry) == 0 for entry in vector)
+
+    # Two orthogonal circular cylinders in R^4 with different translations.
+    # Each tangent reflection changes only passive coordinates of the other.
+    nA, nB = sp.Matrix([U, V, 0, 0]), sp.Matrix([0, 0, V, U])
+    sA, sB = sp.Matrix([t, 0, 0, t**2]), sp.Matrix([0, -t, t, 0])
+    Q = sA + nA + sp.Matrix([0, 0, t, 2])
+    P = sB + nB + sp.Matrix([1, t**2, 0, 0])
+    Qnew = Q - 2 * nB.dot(Q - P) * nB
+    Pnew = P - 2 * nA.dot(P - Q) * nA
+    assert nA.dot(nB) == 0
+    for X, Y, N, s in ((Q, Qnew, nA, sA), (P, Pnew, nB, sB)):
+        assert any(sp.cancel(entry) != 0 for entry in Y - X)
+        assert sp.cancel(N.dot(s.diff(t))) != 0
+        assert sp.cancel(N.dot(X.diff(t) - s.diff(t))) == 0
+        assert sp.cancel(N.dot(Y.diff(t) - s.diff(t))) == 0
+
+    # Same block after removing its shift. P slides on a moving generator
+    # of x^2+y^2=z^2, and Q on the unit sphere is reflected across T_P.
+    # All identities are rational in t, away from singular parameters.
+    P = (2 + t) * sp.Matrix([U, V, 1])
+    Q = sp.Matrix([0, U, V])
+    N = sp.Matrix([U, V, -1])
+    H = sp.eye(3) - N * N.T  # N.N = 2, and the tangent plane contains 0.
+    assert sp.cancel(N.dot(N) - 2) == sp.cancel(N.dot(P)) == 0
+    assert sp.cancel(Q.dot(Q) - 1) == 0
+    assert sp.cancel(N.diff(t).dot(N.diff(t))) != 0
+    assert sp.cancel(N.dot(P.diff(t))) == sp.cancel(Q.dot(Q.diff(t))) == 0
+
+    # R_Q(P) = P+2(1-Q.P)Q. Intersect the line from Q to R_Q(P)
+    # with the generator through P.
+    denom = sp.cancel(2 * P.dot(Q) - 1)
+    assert denom != 0 and sp.cancel(denom - 1) != 0
+    Pnew = (P / denom).applyfunc(sp.cancel)
+    Qnew = (H * Q).applyfunc(sp.cancel)
+    reflected_P = P - 2 * Q.dot(P - Q) * Q
+    zero(Pnew - Q - (reflected_P - Q) / denom)
+    assert sp.cancel(Qnew.dot(Qnew) - 1) == 0
+    assert sp.cancel(N.dot(Pnew.diff(t))) == 0
+    assert sp.cancel(Qnew.dot(Qnew.diff(t))) == 0
+
+    # Compare both parts of R_P R_Q = R_Qnew R_Pnew. Reduce each
+    # rational factor before composing the affine maps.
+    def tangent(X, normal):
+        norm_sq = sp.cancel(normal.dot(normal))
+        linear = sp.eye(3) - 2 * normal * normal.T / norm_sq
+        offset = 2 * sp.cancel(normal.dot(X)) * normal / norm_sq
+        return linear.applyfunc(sp.cancel), offset.applyfunc(sp.cancel)
+
+    A, a0 = tangent(Q, Q)
+    B, b0 = tangent(P, N)
+    Ap, ap = tangent(Qnew, Qnew)
+    Bp, bp = tangent(Pnew, N)
+    zero(B * A - Ap * Bp)
+    zero(B * a0 + b0 - Ap * bp - ap)
+    print("  PASS  Paraboloid determinants, central shift coefficients (d=2,3), 3D wedge.")
+    print("        Normal stationarity for two cylinders (d=4) and a sphere/cone")
+    print("        swap (d=3), including the latter's affine reflection product.")
 
 
-def test_3_unfolding_and_signed_cancellation():
-    print("[Test 3] Flat unfolding (sum l_i > 0) & signed curved cancellation M1 -> H1..Hk -> h(M1)...")
+def reflect(u, normal):
+    """Numerical reflection with a possibly nonunit normal."""
+    return u - (2.0 * (u @ normal) / (normal @ normal)) * normal
 
-    def intersect_surface(x, u, func_and_grad, t_init):
-        t = t_init
-        for _ in range(20):
-            pt = x + t * u
-            val, grad = func_and_grad(pt)
-            t -= val / float(np.dot(grad, u))
-        pt = x + t * u
-        val, grad = func_and_grad(pt)
-        assert abs(val) < 1e-13, f"Surface residual {val}"
-        n = grad / np.linalg.norm(grad)
-        u_out = u - 2.0 * float(np.dot(u, n)) * n
-        return t, pt, u_out
 
+def foot(P, u):
+    return P - ((P @ u) / (u @ u)) * u
+
+
+def test_3_signed_cancellation():
+    print("[Test 3] Numerical signed flights for two inversions and a translation")
+    tol = 1e-13
     rng = np.random.default_rng(123)
 
-    # --- 3a. d = 2, O = -I: curved cubic mirror M1 -> H1(x=0) -> H2(y=0) -> (-M1) ---
-    # Demonstrate BOTH: (i) exact isometry Phi(X) = -X to 1e-14 on 30 random rays, AND
-    # (ii) exact flight-sum identity l1 + l2 + l3 = 0 (proving signed travel is forced!)
-    def M1_2d(pt):
-        x, y = pt
-        d = x - y
-        val = x + y - 3.0 - 0.12 * d * d - 0.04 * d * d * d
-        return val, np.array([1.0 - 0.24 * d - 0.12 * d * d, 1.0 + 0.24 * d + 0.12 * d * d])
+    def curved_hit(X, u, surface, guess):
+        # Newton iteration near a specified contact, without a first-hit search.
+        time = guess
+        for _ in range(20):
+            value, gradient = surface(X + time * u)
+            assert abs(gradient @ u) > 1e-8
+            time -= value / (gradient @ u)
+            if abs(value) < 1e-15:
+                break
+        P = X + time * u
+        value, gradient = surface(P)
+        assert abs(value) < tol and abs(gradient @ u) > 1e-8
+        return time, P, reflect(u, gradient)
 
-    def Hx_2d(pt):
-        return pt[0], np.array([1.0, 0.0])
+    def cubic(P):
+        x, y = P
+        h = x - y
+        value = x + y - 3.0 - 0.12 * h**2 - 0.04 * h**3
+        slope = 0.24 * h + 0.12 * h**2
+        return value, np.array([1.0 - slope, 1.0 + slope])
 
-    def Hy_2d(pt):
-        return pt[1], np.array([0.0, 1.0])
+    def paraboloid(P):
+        x, y, z = P
+        value = x + y + z - 4.0 - 0.1 * (x - y) ** 2 - 0.08 * (y - z) ** 2
+        dx, dz = 0.2 * (x - y), 0.16 * (y - z)
+        return value, np.array([1.0 - dx, 1.0 + dx - dz, 1.0 + dz])
 
-    def M4_neg_2d(pt):
-        val, g = M1_2d(-pt)
-        return val, -g
+    def graph(P):
+        x, y = P
+        return x - 0.5 - 0.1 * y**2 - 0.05 * y**3, np.array([1.0, -0.2 * y - 0.15 * y**2])
 
-    max_u_err = 0.0
-    max_line_err = 0.0
-    max_sum_l = 0.0
-    for _ in range(30):
-        # Start near (0.5, 0.7) going toward M1 near (1.5, 1.5)
-        x0 = np.array([0.5, 0.7]) + rng.uniform(-0.15, 0.15, 2)
-        ang = math.atan2(0.8, 0.6) + rng.uniform(-0.15, 0.15)
-        u0 = np.array([math.cos(ang), math.sin(ang)])
-        # 1) Hit M1
-        t0, P1, u1 = intersect_surface(x0, u0, M1_2d, 1.5)
-        # 2) Hit H1 (x=0)
-        l1, P2, u2 = intersect_surface(P1, u1, Hx_2d, -P1[0] / u1[0])
-        # 3) Hit H2 (y=0)
-        l2, P3, u3 = intersect_surface(P2, u2, Hy_2d, -P2[1] / u2[1])
-        # 4) Signed hit on -M1 at -P1 (t = -(l1 + l2)!)
-        l3, P4, u4 = intersect_surface(P3, u3, M4_neg_2d, -(l1 + l2))
-        assert l1 > 0 and l2 > 0 and l3 < 0
-        max_sum_l = max(max_sum_l, abs(l1 + l2 + l3))
-        max_u_err = max(max_u_err, np.linalg.norm(u4 - (-u0)))
-        # Line check: P4 must lie on -L0, i.e., (-x0 - P4) x (-u0) = 0
-        diff = (-x0) - P4
-        line_err = abs(diff[0] * (-u0[1]) - diff[1] * (-u0[0]))
-        max_line_err = max(max_line_err, line_err)
-        # Also verify P4 = -P1
-        assert np.linalg.norm(P4 + P1) < 1e-13
+    def trial(X, u0, surface, guess, sign, offset):
+        # h(X) = sign * X + offset. Pull the final graph back by h^{-1}.
+        def image(Y):
+            value, gradient = surface(sign * (Y - offset))
+            return value, sign * gradient
 
-    assert max_u_err < 1e-13 and max_line_err < 1e-13 and max_sum_l < 1e-13
+        d = len(X)
+        first, P1, u = curved_hit(X, u0, surface, guess)
+        assert first > 0
+        if d == 3:
+            # Each coordinate plane leaves all later crossing times unchanged.
+            assert np.all(P1 > 0) and np.all(u < 0)
+            order = np.argsort(-P1 / u)
+            planes = [(j, 0.0) for j in order]
+        elif sign == -1:
+            planes = [(0, 0.0), (1, 0.0)]  # x=0, then y=0
+        else:
+            planes = [(0, 0.0), (0, 1.0)]  # x=0, then x=1 gives t=(+2, 0)
 
-    # --- 3b. d = 3, O = -I: curved paraboloid M1 -> Hx(x=0) -> Hy(y=0) -> Hz(z=0) -> (-M1) ---
-    def M1_3d(pt):
-        x, y, z = pt
-        val = x + y + z - 4.0 - 0.1 * (x - y) ** 2 - 0.08 * (y - z) ** 2
-        gx = 1.0 - 0.2 * (x - y)
-        gy = 1.0 + 0.2 * (x - y) - 0.16 * (y - z)
-        gz = 1.0 + 0.16 * (y - z)
-        return val, np.array([gx, gy, gz])
+        P = P1
+        flights = []
+        for j, level in planes:
+            assert abs(u[j]) > 1e-8
+            length = (level - P[j]) / u[j]
+            P = P + length * u
+            assert abs(P[j] - level) < tol
+            u = reflect(u, np.eye(d)[j])
+            flights.append(length)
 
-    def M5_neg_3d(pt):
-        val, g = M1_3d(-pt)
-        return val, -g
+        # Perturb the predicted negative sum before solving for the paired root.
+        last, Pend, uend = curved_hit(P, u, image, -sum(flights) + 0.01)
+        if d == 3:
+            l1, l2, l3 = flights
+            l4 = last
+            assert l1 > 0 and l2 > 0 and l3 > 0 and l4 < 0
+            assert abs(l4 + (l1 + l2 + l3)) < tol
+        else:
+            l1, l2 = flights
+            l3 = last
+            assert l1 > 0 and l2 > 0 and l3 < 0
+            assert abs(l3 + (l1 + l2)) < tol
+        assert np.linalg.norm(Pend - (sign * P1 + offset)) < tol
+        expected_foot = foot(sign * X + offset, sign * u0)
+        assert np.linalg.norm(foot(Pend, uend) - expected_foot) < tol
+        error = np.linalg.norm(uend - sign * u0)
+        assert error < tol
+        return error
 
-    max_u_err_3d = 0.0
-    max_sum_l_3d = 0.0
-    for _ in range(30):
-        x0 = np.array([0.5, 0.6, 0.7]) + rng.uniform(-0.1, 0.1, 3)
-        u0 = np.array([0.5, 0.6, 0.62]) + rng.uniform(-0.08, 0.08, 3)
-        u0 = u0 / np.linalg.norm(u0)
-        _, P1, u1 = intersect_surface(x0, u0, M1_3d, 2.0)
-        l1, P2, u2 = intersect_surface(P1, u1, lambda p: (p[0], np.array([1., 0., 0.])), -P1[0] / u1[0])
-        l2, P3, u3 = intersect_surface(P2, u2, lambda p: (p[1], np.array([0., 1., 0.])), -P2[1] / u2[1])
-        l3, P4, u4 = intersect_surface(P3, u3, lambda p: (p[2], np.array([0., 0., 1.])), -P3[2] / u3[2])
-        l4, P5, u5 = intersect_surface(P4, u4, M5_neg_3d, -(l1 + l2 + l3))
-        max_sum_l_3d = max(max_sum_l_3d, abs(l1 + l2 + l3 + l4))
-        max_u_err_3d = max(max_u_err_3d, np.linalg.norm(u5 - (-u0)))
-        assert np.linalg.norm(P5 + P1) < 1e-13
-    assert max_u_err_3d < 1e-13 and max_sum_l_3d < 1e-13
+    errors = np.zeros((3, 30))
+    for i in range(30):
+        X = np.array([0.5, 0.7]) + rng.uniform(-0.15, 0.15, 2)
+        angle = math.atan2(0.8, 0.6) + rng.uniform(-0.15, 0.15)
+        u = np.array([math.cos(angle), math.sin(angle)])
+        errors[0, i] = trial(X, u, cubic, 1.5, -1, np.zeros(2))
 
-    # --- 3c. d = 2, O = +I, t = (-2, 0): curved M1 -> H1(x=1) -> H2(x=0) -> (M1 + (-2,0)) ---
-    max_u_err_tr = 0.0
-    max_sum_l_tr = 0.0
-    for _ in range(30):
-        x0 = np.array([0.0, 0.2]) + rng.uniform(-0.05, 0.05, 2)
-        u0 = np.array([0.85, 0.52]) + rng.uniform(-0.05, 0.05, 2)
-        u0 = u0 / np.linalg.norm(u0)
-        # M1: x = 0.5 + 0.1*y^2 + 0.05*y^3
-        def M1_p(p):
-            return p[0] - 0.5 - 0.1*p[1]**2 - 0.05*p[1]**3, np.array([1.0, -0.2*p[1] - 0.15*p[1]**2])
-        def M4_p(p):
-            return M1_p(p - np.array([-2.0, 0.0]))
-        _, P1, u1 = intersect_surface(x0, u0, M1_p, 0.6)
-        # Wait: ray reflected off x=0.5 goes LEFT (u1[0] < 0); hit H1(x=0) then H2(x=1) -> h(X)=X+(+2,0)!
-        l1, P2, u2 = intersect_surface(P1, u1, lambda p: (p[0], np.array([1., 0.])), -P1[0] / u1[0])
-        l2, P3, u3 = intersect_surface(P2, u2, lambda p: (p[0] - 1.0, np.array([1., 0.])), (1.0 - P2[0]) / u2[0])
-        def M4_p_right(p):
-            return M1_p(p - np.array([2.0, 0.0]))
-        l3, P4, u4 = intersect_surface(P3, u3, M4_p_right, -(l1 + l2))
-        max_sum_l_tr = max(max_sum_l_tr, abs(l1 + l2 + l3))
-        max_u_err_tr = max(max_u_err_tr, np.linalg.norm(u4 - u0))
-        assert np.linalg.norm(P4 - (P1 + np.array([2.0, 0.0]))) < 1e-13
-    assert max_u_err_tr < 1e-13 and max_sum_l_tr < 1e-13
-    print(f"  PASS: Signed curved cancellation verified (d=2 retro err {max_u_err:.2e}, d=3 retro err {max_u_err_3d:.2e}, trans err {max_u_err_tr:.2e}; all sum(l_i)=0).")
+    for i in range(30):
+        X = np.array([0.5, 0.6, 0.7]) + rng.uniform(-0.1, 0.1, 3)
+        u = np.array([0.5, 0.6, 0.62]) + rng.uniform(-0.08, 0.08, 3)
+        errors[1, i] = trial(X, u / np.linalg.norm(u), paraboloid, 2.0, -1, np.zeros(3))
 
+    for i in range(30):
+        X = np.array([0.0, 0.2]) + rng.uniform(-0.05, 0.05, 2)
+        u = np.array([0.85, 0.52]) + rng.uniform(-0.05, 0.05, 2)
+        errors[2, i] = trial(X, u / np.linalg.norm(u), graph, 0.6, 1, np.array([2.0, 0.0]))
 
-def test_4_q1_q2_and_curvature_inequality():
-    print("[Test 4] q=1, q=2 obstructions & Appendix A polynomial inequality |n ^ d_s n|^2...")
-
-    # 4a. q=2 in R^2 mixed partial
-    s1, s2 = sp.symbols("s1 s2")
-    t1 = sp.Function("t1")(s1)
-    t2 = sp.Function("t2")(s2)
-    mixed = sp.simplify(sp.diff(2 * sp.cot(t1 - t2), s1, s2))
-    expected = -4 * sp.diff(t1, s1) * sp.diff(t2, s2) * sp.cos(t1 - t2) / sp.sin(t1 - t2) ** 3
-    assert sp.simplify(mixed - expected) == 0
-
-    # 4b. Verify |n ^ d_s n|^2 = lam^4 * |S(d_s P)|^2 symbolically in R^3!
-    # At P0=(0,0,0), n_hat=(0,0,1), n(s) = lam(s)*n_hat(s) with d_s n_hat = (k1, k2, 0) (in T_{P0} M)
-    lam, dlam, k1, k2 = sp.symbols("lam dlam k1 k2", real=True)
-    n_vec = sp.Matrix([0, 0, lam])
-    dn_vec = sp.Matrix([lam * k1, lam * k2, dlam])
-    # Sum of squares of 2x2 minors of [n_vec, dn_vec] = |n ^ dn|^2
-    wedge_sq = (
-        (n_vec[0] * dn_vec[1] - n_vec[1] * dn_vec[0]) ** 2
-        + (n_vec[0] * dn_vec[2] - n_vec[2] * dn_vec[0]) ** 2
-        + (n_vec[1] * dn_vec[2] - n_vec[2] * dn_vec[1]) ** 2
+    print("  PASS  30 trials each with positive prefix, negative last flight and")
+    print("        zero sum, paired contact, foot and direction within 1e-13.")
+    print(
+        f"        Max direction errors for inversions (d=2,3) and t=(+2, 0) "
+        f"{', '.join(f'{e:.2e}' for e in errors.max(axis=1))}."
     )
-    assert sp.simplify(wedge_sq - lam**4 * (k1**2 + k2**2)) == 0
 
-    # 4c. Cartan-Dieudonne lower bound check: random reflection products in d=2,3,4
+
+def wedge_squared(X, Y):
+    return sum(
+        (X[i] * Y[j] - X[j] * Y[i]) ** 2 for i in range(len(X)) for j in range(i + 1, len(X))
+    )
+
+
+def one_hit_jets(d):
+    """Check the order-one witness and the order-two identities of Section 6."""
+    m = d - 1
+    b = sp.Matrix(sp.symbols(f"b0:{m}"))
+    a = sp.Matrix(sp.symbols(f"a0:{m}", real=True))
+    s = b.col_join(a)
+    origin = dict.fromkeys(s, 0)
+    P = sp.Matrix([*b, 0])
+    u0 = sp.Matrix([*a, 1])
+    u1 = sp.Matrix([0] * m + [-1])
+    n = u0 - u1
+
+    # T_1: algebraic residuals through degree one, differential residuals
+    # through degree zero. No inter-contact flight occurs when q=1.
+    algebraic = [u0.dot(u0) - 1, u1.dot(u1) - 1]
+    algebraic.extend(u0[j] - a[j] * u0[-1] for j in range(m))
+    algebraic.extend(P[j] - b[j] - a[j] * P[-1] for j in range(m))
+    for residual in algebraic:
+        assert all(coeff == 0 or sum(powers) > 1 for powers, coeff in sp.Poly(residual, *s).terms())
+    differential = [n.dot(P.diff(x)) for x in s]
+    differential.extend(b.col_join(a).jacobian(s) - sp.eye(2 * m))
+    differential.extend(u1.jacobian(b))
+    assert all(expr.subs(origin) == 0 for expr in differential)
+    assert u0[-1] ** 2 > 0 and n.dot(n).subs(origin) > 0
+    assert P.jacobian(s).subs(origin).rank() == m
+    wedge = sum(wedge_squared(n, n.diff(x)) for x in s)
+    assert wedge.subs(origin) == 4 * m > 0
+
+    # T_2: use an arbitrary central slope, not the order-one witness.
+    # For each b_k, slope and unit equations force D_b u0 = dr*w = 0.
+    # D_b u1 = 0 is the afocal equation, hence D_b n = 0.
+    w = sp.Matrix([*a, 1])
+    r = sp.Symbol("r", real=True, nonzero=True)
+    dr = sp.Symbol("dr")
+    assert w.dot(w).is_positive
+    unit_derivative = 2 * (r * w).dot(dr * w)
+    assert sp.solve(unit_derivative, dr) == [0]
+    db_n = (dr * w).subs(dr, 0) - sp.zeros(d, 1)
+    assert db_n == sp.zeros(d, 1)
+
+    # B has columns P_{b_k} = e_k + tau_k*w. In this basis w is transverse.
+    tau = sp.Matrix(sp.symbols(f"tau0:{m}"))
+    B = sp.eye(d)[:, :m] + w * tau.T
+    assert sp.expand(B.row_join(w).det()) == 1
+    N = sp.Matrix(sp.symbols(f"N0:{d}"))  # central n
+    V = sp.Matrix(sp.symbols(f"V0:{d}"))  # arbitrary n_{a_j}
+    A = sp.Matrix(sp.symbols(f"A0:{d}"))  # P_{a_j}
+    C = sp.Matrix(sp.symbols(f"C0:{d}"))  # P_{a_j b_k}
+    h, k = sp.symbols("h k")  # increments in a_j and b_k
+    at_zero = {h: 0, k: 0}
+    for j in range(m):
+        column = B[:, j]
+        # Only the mixed second coefficient of P enters the subtraction.
+        position = h * A + k * column + h * k * C
+        normal = N + h * V + k * db_n
+        eq_b = normal.dot(position.diff(k))
+        eq_a = normal.dot(position.diff(h))
+        assert eq_b.subs(at_zero) == N.dot(column)
+        cross = (eq_b.diff(h) - eq_a.diff(k)).subs(at_zero)
+        assert sp.expand(cross - V.dot(column)) == 0
+
+    # Thus B^T N = B^T V = 0. Check the exact decomposition for both
+    # vectors: the part other than the multiple of D is linear in B^T X.
+    D = (-tau).col_join(sp.Matrix([1 + tau.dot(a)]))
+    assert (B.T * D).applyfunc(sp.expand) == sp.zeros(m, 1)
+    assert sp.expand(w.dot(D)) == 1
+    for X in (N, V):
+        residuals = B.T * X
+        remainder = sp.Matrix([*residuals, -a.dot(residuals)])
+        assert (X - w.dot(X) * D - remainder).applyfunc(sp.expand) == sp.zeros(d, 1)
+    # With the residuals zero all a-wedges vanish. The b-wedges vanish too.
+    assert wedge_squared(w.dot(N) * D, w.dot(V) * D).expand() == 0
+    assert wedge_squared(N, db_n) == 0
+
+
+def test_4_jets_wedge_and_ranks():
+    print("[Test 4] Section 6 one-hit jets, 3D wedge polynomial and reflection ranks")
+    for d in (2, 3, 4):
+        one_hit_jets(d)
+
+    # n = lam*nu and Z = D_s nu = S(D_s P). Compute the polynomial
+    # remainder before imposing nu.nu = 1 and nu.Z = 0.
+    nu = sp.Matrix(sp.symbols("nu0:3"))
+    Z = sp.Matrix(sp.symbols("z0:3"))
+    lam, dlam = sp.symbols("lam dlam")
+    n, dn = lam * nu, dlam * nu + lam * Z
+    difference = wedge_squared(n, dn) - n.dot(n) ** 2 * Z.dot(Z)
+    constraints = lam**4 * (nu.dot(Z) ** 2 + nu.dot(nu) * (nu.dot(nu) - 1) * Z.dot(Z))
+    assert sp.expand(difference + constraints) == 0
+
+    # Cartan-Dieudonne lower bound on samples of k reflections.
     rng = np.random.default_rng(99)
-    for d in [2, 3, 4]:
+    for d in (2, 3, 4):
         for k in range(1, d + 2):
             O = np.eye(d)
             for _ in range(k):
                 v = rng.normal(size=d)
                 v /= np.linalg.norm(v)
                 O = (np.eye(d) - 2.0 * np.outer(v, v)) @ O
-            rk = np.linalg.matrix_rank(np.eye(d) - O, tol=1e-10)
-            assert rk <= k, f"rank(I - O)={rk} > k={k}"
-    print("  PASS: q=2 symbolic obstruction, |n^dn|^2 = |n|^4 |S|^2, & Cartan-Dieudonne verified.")
+            assert np.linalg.matrix_rank(np.eye(d) - O, tol=1e-10) <= k
+    print("  PASS  q=1 degree-one witness and degree-two wedge obstruction (d=2,3,4),")
+    print("        3D wedge polynomial and sampled rank(I-O) <= k (d=2,3,4).")
 
 
-def test_5_sharpness_spherical_cap_and_fat_cantor():
-    print("[Test 5] Sharpness: (a) 2d-3 spherical-cap cavity (d=2,3,4); (b) Whitney fat-Cantor...")
+class SphericalCap:
+    """Fixed axis, round face and rim parameters of the solid in Section 9."""
 
-    # --- 5a. Genuine exterior unobstructed spherical-cap sharpness in d = 2, 3, 4 ---
+    def __init__(self, axis, radius, face, rim):
+        assert 0 < face < rim < radius
+        assert abs(axis @ axis - 1) < 1e-14
+        self.axis = axis.copy()
+        self.radius, self.face, self.rim = radius, face, rim
+        self.delta, self.A = 0.05, 2.0
+        self.min_height = math.sqrt(radius**2 - rim**2)
+        self.outer_bound = radius + 2 * self.delta
+
+    def check_face(self, P):
+        x = self.axis @ P
+        y = P - x * self.axis
+        assert np.linalg.norm(y) < self.face
+        assert x > self.min_height
+        assert abs(x - math.sqrt(self.radius**2 - y @ y)) < 1e-13
+        assert abs(P @ P - self.radius**2) < 1e-13
+
+    def boundary_value(self, P):
+        # Left side minus right side in the defining inequality of Section 9.
+        x = self.axis @ P
+        y = P - x * self.axis
+        s, b, B = y @ y, self.face**2, self.rim**2
+        h = 0.0 if s <= b else self.delta**2 * math.exp(self.A / (B - b) - self.A / (s - b))
+        return (x - math.sqrt(self.radius**2 - s) - self.delta) ** 2 + h - self.delta**2
+
+
+def bowl_itinerary(c, e1, e2, bowl):
+    # From the +e1 end of the line, hit the upper-left then lower-left
+    # portions of the concave unit bowl in the ray's frame at c=1/sqrt(2).
+    u0 = -e1
+    P1 = -math.sqrt(1 - c * c) * e1 + c * e2
+    bowl.check_face(P1)
+    assert np.linalg.norm(foot(P1, u0) - c * e2) < 1e-13
+    assert P1 @ u0 > 0
+    u1 = reflect(u0, P1)
+    length = -2 * (P1 @ u1)
+    assert length > 0
+    P2 = P1 + length * u1
+    bowl.check_face(P2)
+    assert P1 @ u1 < 0 < P2 @ u1
+    u2 = reflect(u1, P2)
+
+    # From either contact, the outer tail first runs inside the sphere.
+    # At the other sphere crossing it is below the cap and moving lower.
+    for P, v in ((P1, -u0), (P2, u2)):
+        assert abs(bowl.boundary_value(P)) < 1e-13
+        crossing = -2 * (P @ v)
+        assert crossing > 0 and bowl.axis @ v < 0
+        assert bowl.axis @ (P + crossing * v) < bowl.min_height
+    return u2, foot(P2, u2), (P1, P2)
+
+
+def ball_cap_itinerary(c, e1, e2, cap):
+    # Unit ball, concentric radius-two cap, then unit ball again.
+    u0 = e1
+    P1 = -math.sqrt(1 - c * c) * e1 + c * e2
+    assert abs(P1 @ P1 - 1) < 1e-13 and P1 @ u0 < 0
+    assert np.linalg.norm(foot(P1, u0) - c * e2) < 1e-13
+    u1 = reflect(u0, P1)
+    b = P1 @ u1
+    length1 = -b + math.sqrt(b * b + cap.radius**2 - 1)
+    assert length1 > 0
+    P2 = P1 + length1 * u1
+    cap.check_face(P2)
+    assert abs(cap.boundary_value(P2)) < 1e-13
+    assert 0 < P1 @ u1 < P2 @ u1
+
+    u2 = reflect(u1, P2)
+    b = P2 @ u2
+    length2 = -b - math.sqrt(b * b - cap.radius**2 + 1)
+    assert length2 > 0
+    P3 = P2 + length2 * u2
+    assert abs(P3 @ P3 - 1) < 1e-13 and P2 @ u2 < P3 @ u2 < 0
+    u3 = reflect(u2, P3)
+
+    # Each tail recedes from the ball. Check its height at both ends of
+    # the part inside the cap's bounding sphere, even for tilted frames.
+    for P, v in ((P1, -u0), (P3, u3)):
+        b = P @ v
+        assert b > 0
+        exit_time = -b + math.sqrt(b * b + cap.outer_bound**2 - P @ P)
+        assert exit_time > 0
+        assert max(cap.axis @ P, cap.axis @ (P + exit_time * v)) < cap.min_height
+    return u3, foot(P3, u3), (P1, P2, P3)
+
+
+def check_spherical_itineraries():
     rng = np.random.default_rng(2026)
-    for d in [2, 3, 4]:
-        # (i) Retroreflection u_2 = -u_0 (q = 2) on a single concave spherical-cap bowl (R = 1, phi = pi/4):
-        #     Ray enters from -inf with impact parameter c = 1/sqrt(2), hits P1, P2 on upper-left arc,
-        #     exits to +inf unobstructed with u_2 = -u_0, forming a (2d-3)-dim manifold in L(R^d)!
-        max_err_retro = 0.0
-        min_dc_retro = 1e9
-        c_retro = 1.0 / math.sqrt(2.0)
+    c_bowl = 1 / math.sqrt(2)
+    c_star = (1 + math.sqrt(33)) / 8
+    step = 1e-6
+    slopes = []
+    for d in (2, 3, 4):
+        E1, E2 = np.eye(d)[:2]
+        # Construct both obstacles once per dimension. Only the ray varies.
+        bowl = SphericalCap(-E1, radius=1.0, face=0.8, rim=0.9)
+        cap = SphericalCap(E2, radius=2.0, face=0.5, rim=0.75)
+        assert cap.min_height > 1.8
+        for solid, radial in ((bowl, E2), (cap, E1)):
+            rim_point = (solid.min_height + solid.delta) * solid.axis + solid.rim * radial
+            assert abs(solid.boundary_value(rim_point)) < 1e-13
+
+        frames = [(E1, E2)]
         for _ in range(15):
-            e1 = rng.normal(size=d); e1 /= np.linalg.norm(e1)
-            e2 = rng.normal(size=d); e2 -= np.dot(e2, e1) * e1; e2 /= np.linalg.norm(e2)
+            e1 = E1 + rng.uniform(-0.01, 0.01, d)
+            e1 /= np.linalg.norm(e1)
+            e2 = E2 + rng.uniform(-0.01, 0.01, d)
+            e2 -= (e1 @ e2) * e1
+            e2 /= np.linalg.norm(e2)
+            assert 0 < np.linalg.norm(e1 - E1) < 0.05
+            assert 0 < np.linalg.norm(e2 - E2) < 0.05
+            frames.append((e1, e2))
 
-            def trace_retro_bowl(c_val):
-                # Incoming ray from +inf along u0 = -e1, at offset c_val * e2: X(t) = c_val*e2 - t*e1
-                u0 = -e1
-                s = math.sqrt(1.0 - c_val * c_val)
-                # First hit on concave bowl (left half x1 <= 0): P1 = -s*e1 + c_val*e2
-                P1 = -s * e1 + c_val * e2
-                n1 = -P1  # inward normal of concave spherical cap
-                u1 = u0 - 2.0 * float(np.dot(u0, n1)) * n1
-                # Second hit on unit sphere: ell = -2*(P1.u1) > 0
-                ell1 = -2.0 * float(np.dot(P1, u1))
-                assert ell1 > 0
-                P2 = P1 + ell1 * u1
-                n2 = -P2
-                u2 = u1 - 2.0 * float(np.dot(u1, n2)) * n2
-                # Verify P1, P2 both lie strictly in the left/top cap while entry/exit miss it:
-                # At c = 1/sqrt(2): P1=(-1/sq2, 1/sq2), P2=(-1/sq2, -1/sq2), u2 = +e1 = -u0!
-                # Both P1, P2 have x1 = -1/sq2 < 0, whereas entry/exit rays travel in x1 > -1/sq2!
-                assert float(np.dot(P1, e1)) < -0.5 and float(np.dot(P2, e1)) < -0.5
-                return u0, u2
+        for e1, e2 in frames:
+            assert abs(e1 @ e2) < 1e-14
+            # At the prescribed offsets the bowl reverses direction and
+            # negates the foot, while the ball and cap preserve both.
+            measurements = []
+            for trace, solid, c, incoming, sign, expected in (
+                (bowl_itinerary, bowl, c_bowl, -e1, -1, 4 * math.sqrt(2)),
+                (
+                    ball_cap_itinerary,
+                    cap,
+                    c_star,
+                    e1,
+                    1,
+                    4 / math.sqrt(1 - c_star**2) - 2 / math.sqrt(4 - c_star**2),
+                ),
+            ):
+                initial_foot = c * e2
+                outgoing, final_foot, contacts = trace(c, e1, e2, solid)
+                assert np.linalg.norm(outgoing - sign * incoming) < 1e-13
+                assert np.linalg.norm(final_foot - sign * initial_foot) < 1e-13
+                if solid is bowl:
+                    P1, P2 = contacts
+                    assert np.linalg.norm(P2 + c * (e1 + e2)) < 1e-13
+                else:
+                    P1, P2, P3 = contacts
+                    assert np.linalg.norm(P2 - 2 * e2) < 1e-13
+                    assert np.linalg.norm(P3 - (math.sqrt(1 - c * c) * e1 + c * e2)) < 1e-13
+                    assert abs(np.linalg.norm(P2 - P1) - np.linalg.norm(P3 - P2)) < 1e-13
+                # Differentiate in c at fixed frame and obstacle. Expected
+                # norms are about 5.657 for q=2 and 6.335 for q=3.
+                plus, _, _ = trace(c + step, e1, e2, solid)
+                minus, _, _ = trace(c - step, e1, e2, solid)
+                slope = np.linalg.norm((plus - minus) / (2 * step))
+                assert abs(slope - expected) < 1e-8
+                measurements.append(slope)
+            slopes.append(measurements)
+    dc2, dc3 = np.mean(slopes, axis=0)
+    print("  PASS  Fixed bowl and ball-plus-cap geometries in d=2,3,4, each at")
+    print("        the reference frame and 15 perturbations. Face, flight, tail,")
+    print(f"        direction and foot checks. Mean |du/dc| q=2 {dc2:.3f}, q=3 {dc3:.3f}.")
 
-            u0, u2 = trace_retro_bowl(c_retro)
-            max_err_retro = max(max_err_retro, np.linalg.norm(u2 - (-u0)))
-            eps = 1e-6
-            _, up = trace_retro_bowl(c_retro + eps)
-            _, um = trace_retro_bowl(c_retro - eps)
-            min_dc_retro = min(min_dc_retro, np.linalg.norm((up - um) / (2.0 * eps)))
-        assert max_err_retro < 1e-13, f"d={d} retro error {max_err_retro}"
-        assert min_dc_retro > 5.0  # |du2/dc| = 4/sqrt(1-c^2) = 4*sqrt(2) ~ 5.6568
 
-        # (ii) Zero-deflection u_3 = +u_0 (q = 3) on concentric ball B(0,1) + spherical-cap shell on S(0,2):
-        #      Exact impact parameter c* = (1 + sqrt(33))/8 in (0, 1), bouncing R1 -> R2 -> R1!
-        c_star = (1.0 + math.sqrt(33.0)) / 8.0
-        R1, R2 = 1.0, 2.0
-        max_err_zero = 0.0
-        min_dc_zero = 1e9
-        for _ in range(15):
-            e1 = rng.normal(size=d); e1 /= np.linalg.norm(e1)
-            e2 = rng.normal(size=d); e2 -= np.dot(e2, e1) * e1; e2 /= np.linalg.norm(e2)
+def check_cantor_endpoints():
+    # All interval endpoints are dyadic. Wider decimal exponents keep
+    # exp(-4^10 - 4) positive at the shortest gap midpoints.
+    with localcontext() as ctx:
+        ctx.prec = 50
+        ctx.Emin = -2_000_000
+        zero, one = Decimal(0), Decimal(1)
+        intervals = [(zero, one)]
+        gaps = []
+        for stage in range(1, 11):
+            length = Decimal(4) ** (-stage)
+            surviving = []
+            for a, b in intervals:
+                left, right = (a + b - length) / 2, (a + b + length) / 2
+                assert a < left < right < b and right - left == length
+                gaps.append((left, right))
+                surviving.extend(((a, left), (right, b)))
+            intervals = surviving
+        gaps.sort()
+        starts = [a for a, _ in gaps]
+        cover = sum(b - a for a, b in intervals)
+        assert len(gaps) == 1023 and len(intervals) == 1024
+        assert cover + sum(b - a for a, b in gaps) == one
+        assert cover == Decimal("0.50048828125")
 
-            def trace_zero_concentric(c_val):
-                # Incoming ray from -inf along u0 = +e1 at height c_val*e2
-                u0 = e1
-                # Hit 1 on outer surface of inner ball R1=1 (x1 < 0):
-                P1 = -math.sqrt(R1 * R1 - c_val * c_val) * e1 + c_val * e2
-                n1 = P1 / R1
-                u1 = u0 - 2.0 * float(np.dot(u0, n1)) * n1
-                # Hit 2 on inner surface of outer cap R2=2: |P1 + t*u1|^2 = R2^2, t > 0
-                b = float(np.dot(P1, u1))
-                t1 = -b + math.sqrt(b * b + R2 * R2 - R1 * R1)
-                assert t1 > 0
-                P2 = P1 + t1 * u1
-                n2 = -P2 / R2
-                u2 = u1 - 2.0 * float(np.dot(u1, n2)) * n2
-                # Hit 3 on outer surface of inner ball R1=1: |P2 + t*u2|^2 = R1^2, smallest t > 0
-                b2 = float(np.dot(P2, u2))
-                t2 = -b2 - math.sqrt(b2 * b2 - (R2 * R2 - R1 * R1))
-                assert t2 > 0
-                P3 = P2 + t2 * u2
-                n3 = P3 / R1
-                u3 = u2 - 2.0 * float(np.dot(u2, n3)) * n3
-                # Verify unobstructed escape: P3.u3 > 0 (moves away from R1) and P2 is at top (y2 > 1.8)
-                # while incoming/outgoing rays stay at y = c_star ~ 0.843 < 1.0, completely missing the cap!
-                assert float(np.dot(P3, u3)) > 0
-                assert float(np.dot(P2, e2)) > 1.8
-                return u0, u3
+        def psi_and_deriv(x):
+            # The finite sum on [0,1] has at most one active gap.
+            i = bisect_right(starts, x) - 1
+            if i < 0:
+                return zero, zero
+            a, b = gaps[i]
+            if not a < x < b:
+                return zero, zero
+            L = b - a
+            t = (x - a) / L
+            z = t * (one - t)
+            value = (-one / L - one / z).exp()
+            return value, value * (one - 2 * t) / (L * z * z)
 
-            u0, u3 = trace_zero_concentric(c_star)
-            max_err_zero = max(max_err_zero, np.linalg.norm(u3 - u0))
-            eps = 1e-6
-            _, up = trace_zero_concentric(c_star + eps)
-            _, um = trace_zero_concentric(c_star - eps)
-            min_dc_zero = min(min_dc_zero, np.linalg.norm((up - um) / (2.0 * eps)))
-        assert max_err_zero < 1e-13, f"d={d} zero-deflect error {max_err_zero}"
-        assert min_dc_zero > 5.0  # |du3/dc| = 4/sqrt(1-c^2) - 2/sqrt(4-c^2) ~ 6.32
+        for a, b in gaps:
+            value, slope = psi_and_deriv((a + b) / 2)
+            assert value == (-one / (b - a) - 4).exp() > 0 and slope == 0
+            assert psi_and_deriv((3 * a + b) / 4)[1] > 0
+            assert psi_and_deriv((a + 3 * b) / 4)[1] < 0
+        for interval in intervals:
+            for x in interval:
+                assert psi_and_deriv(x) == (zero, zero)
 
-    # --- 5b. Whitney fat-Cantor construction (Smith-Volterra-Cantor set K subset [0,1], measure 1/2) ---
-    # Level n removes 2^{n-1} open middle intervals each of length 4^{-n} (total removed = sum 2^{n-1}/4^n = 1/2).
-    intervals = [(0.0, 1.0)]
-    removed = []
-    for n in range(1, 11):
-        new_intervals = []
-        gap_len = 4.0 ** (-n)
-        for a, b in intervals:
-            mid = 0.5 * (a + b)
-            g_a, g_b = mid - 0.5 * gap_len, mid + 0.5 * gap_len
-            removed.append((g_a, g_b, n))
-            new_intervals.append((a, g_a))
-            new_intervals.append((g_b, b))
-        intervals = new_intervals
+        def endpoint(x, vertical=False, height=0):
+            # x = psi(y) has normal (1,-psi'(y)). Exchange coordinates
+            # for the graph y = height + psi(x).
+            value, derivative = psi_and_deriv(x)
+            point = np.array([float(value), float(x)])
+            normal = np.array([1.0, -float(derivative)])
+            if vertical:
+                return point, normal
+            return point[::-1] + np.array([0.0, height]), normal[::-1]
 
-    rem_measure = sum(b - a for a, b, _ in removed)
-    keep_measure = sum(b - a for a, b in intervals)
-    assert abs(rem_measure + keep_measure - 1.0) < 1e-14
-    assert keep_measure > 0.5  # approaches 0.5 from above as n -> inf
+        def check_pair(first, second, incident, sign):
+            P, n1 = first
+            Q, n2 = second
+            u0 = incident / np.linalg.norm(incident)
+            assert abs(u0 @ n1) > 1e-8
+            u1 = reflect(u0, n1)
+            chord = Q - P
+            assert np.linalg.norm(chord) > 0
+            assert np.linalg.norm(u1 - chord / np.linalg.norm(chord)) < 1e-14
+            assert abs(u1 @ n2) > 1e-8
+            u2 = reflect(u1, n2)
+            assert np.linalg.norm(u2 - sign * u0) < 1e-14
 
-    # Smooth bump function psi(x) = sum_{(a,b,n)} 2^{-n} * (b-a)^2 * exp(-((b-a)^2)/((x-a)(b-x)))
-    # Positive on every removed gap, vanishes to all orders on K!
-    def psi_and_deriv(x):
-        for a, b, n in removed:
-            if a < x < b:
-                L = b - a
-                u = (x - a) * (b - x)
-                arg = -(L * L) / u
-                if arg < -700:
-                    return 0.0, 0.0
-                scale = (2.0 ** (-n)) * (L * L)
-                e = math.exp(arg)
-                val = scale * e
-                # d(arg)/dx = (L^2 / u^2) * (a + b - 2x)
-                dval = val * (L * L / (u * u)) * (a + b - 2.0 * x)
-                return val, dval
-        return 0.0, 0.0
+        # Prescribe the incident vector independently of the normal data.
+        # Check the middle chord and both reflection laws, without a
+        # first-intersection search or a test of escaping continuations.
+        pairs = 0
+        for a, _ in intervals[100:200:10]:
+            for _, b in intervals[800:900:10]:
+                x, y = float(a), float(b)
+                check_pair(endpoint(b, vertical=True), endpoint(a), np.array([-x, -y]), -1)
+                check_pair(endpoint(a), endpoint(b, height=1), np.array([y - x, -1.0]), 1)
+                pairs += 1
+        assert pairs == 100
+    print(
+        f"  PASS  10-stage cover |K_10| = {cover:.11f}, all {len(gaps):,} gap midpoints positive."
+    )
+    print(f"        Planar endpoint reflections for {pairs} corner and {pairs} parallel pairs.")
+    print("        The limiting measure |K| = 1/2 is derived in Section 8.")
 
-    # Check psi > 0 at midpoint of every removed gap (so NO flat open interval exists!)
-    for a, b, n in removed[:50]:
-        val, _ = psi_and_deriv(0.5 * (a + b))
-        assert val > 0.0, f"Expected psi > 0 on gap ({a}, {b})"
 
-    # Pick Cantor endpoints (exact elements of K!) and verify exact retroreflection & zero-deflection
-    K_pts = sorted(set([a for a, b in intervals[:40]] + [b for a, b in intervals[:40]]))
-    for x1 in K_pts[:10]:
-        v1, dv1 = psi_and_deriv(x1)
-        assert v1 == 0.0 and dv1 == 0.0
-    # Trace rays hitting M1=(x, psi(x)) at x1 in K and M2=(psi(y), y) at y2 in K (orthogonal -> u2 = -u0!)
-    # and M1=(x, psi(x)) at x1 in K and M2=(x, 1 + psi(x)) at x2 in K (parallel -> u2 = +u0!)
-    for x1 in K_pts[2:12]:
-        for y2 in K_pts[2:12]:
-            P1 = np.array([x1, 0.0])
-            P2 = np.array([0.0, y2])
-            if np.linalg.norm(P2 - P1) < 1e-6:
-                continue
-            u1 = (P2 - P1) / np.linalg.norm(P2 - P1)
-            # Reflect backwards at M1 (normal (0,1)) to get incoming u0
-            n1 = np.array([0.0, 1.0])
-            n2 = np.array([1.0, 0.0])
-            u0 = u1 - 2.0 * np.dot(u1, n1) * n1
-            u2 = u1 - 2.0 * np.dot(u1, n2) * n2
-            assert np.linalg.norm(u2 - (-u0)) < 1e-14
-            # Parallel M1=(x, psi(x)), M2=(x, 1+psi(x)):
-            P2p = np.array([y2, 1.0])
-            u1p = (P2p - P1) / np.linalg.norm(P2p - P1)
-            u0p = u1p - 2.0 * np.dot(u1p, n1) * n1
-            u2p = u1p - 2.0 * np.dot(u1p, n1) * n1
-            assert np.linalg.norm(u2p - u0p) < 1e-14
-
-    print(f"  PASS: Unobstructed exterior dim 2d-3 (d=2,3,4; bowl u2=-u0 & concentric R1->R2->R1 u3=+u0) & Whitney fat-Cantor (mu(K)={keep_measure:.4f}>1/2) verified.")
+def test_5_spherical_and_cantor_samples():
+    print("[Test 5] Spherical itineraries and finite-stage planar endpoint reflections")
+    check_spherical_itineraries()
+    check_cantor_endpoints()
 
 
 if __name__ == "__main__":
     test_1_symplectic_and_4block_commutator()
-    test_2_nonconfocality_wedge_and_D_stationarity()
-    test_3_unfolding_and_signed_cancellation()
-    test_4_q1_q2_and_curvature_inequality()
-    test_5_sharpness_spherical_cap_and_fat_cantor()
-    print("\nALL 5 INDEPENDENT VERIFICATION SUITES PASSED (EXIT 0).")
+    test_2_dual_forms_and_stationarity()
+    test_3_signed_cancellation()
+    test_4_jets_wedge_and_ranks()
+    test_5_spherical_and_cantor_samples()
+    print("\nAll five sets of symbolic and numerical checks passed.")

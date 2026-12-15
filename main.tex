@@ -61,8 +61,10 @@ nevertheless realize either direction law on a set of positive measure.
 
 \section{The direction of a reflected beam}\label{sec:intro}
 
-Two parallel plane mirrors translate a beam. A corner of mutually orthogonal
-mirrors reverses it. Both effects persist when we vary the incident direction.
+Two parallel plane mirrors translate a beam. A corner of \(d\) plane
+mirrors with mutually perpendicular normals spanning \(\R^d\) reverses
+a beam that hits each face once. Both effects persist when we vary the
+incident direction.
 For a \emph{single} incident direction there is much more freedom. In the
 periscope theorem of Plakhov, Tabachnikov and Treschev~\cite{PTT}, two
 reflections implement gradient maps between parallel bundles under the local
@@ -84,16 +86,23 @@ The distinction between direction and line matters in exterior billiards.
 The constructions of Aleksenko and Plakhov~\cite{AP} concern a prescribed
 direction. Plakhov and Roshchina~\cite{PR} prove finiteness of the directions
 of invisibility for their class of planar piecewise smooth bodies by studying
-the convex hull. The retroreflectors in \cite{BKMP,Pl} illustrate the effect
-of taking limits in the distribution of exit directions. Here we consider
+the convex hull. For planar bodies with piecewise \(C^4\) boundary,
+Glutsyuk~\cite[\S5.4]{Glu17} proved that the rays of invisibility with
+exactly four reflections form a null set. The retroreflectors in
+\cite{BKMP,Pl} illustrate the effect of taking limits in the distribution
+of exit directions. Here we consider
 exact laws on the space of incident lines, locally on a prescribed sequence
 of patches. The arguments apply inside a cavity as well as in the exterior
 and use no extremal point of the body.
 
-The main input is the theorem on reduced paths in Peng and Wu~\cite{PW}.
-Their action argument for invisibility requires return to the original
-oriented line. For instance, it cannot exclude the translated line produced
-by a periscope. The idea here is to compare the system with a translated
+Our main input is the reduced-path theorem of Peng and Wu~\cite{PW}.
+They also cover the regular returns to the same oriented line by countably
+many smooth hypersurfaces~\cite[\S18.5]{PW}. In
+Section~\ref{sec:measure} we use this cover to treat arbitrary sets of
+observers, allowing the exceptional directions to vary with the observer.
+The action argument for returns leaves open what happens when only the
+direction is prescribed. A periscope, for instance, can translate the
+line. The idea here is to compare the system with a translated
 copy. Following that copy by the inverse system gives a shift on each
 direction fiber. A second translation commutes with this shift. The resulting
 identity has four blocks, and its usefulness depends on proving that
@@ -140,7 +149,8 @@ direction increments as well. All assertions about actual flights below use
 this condition is empty.
 
 \begin{theorem}[Isometry rigidity and total flatness]\label{thm:main}
-Suppose that \eqref{eq:af} holds for a regular formal word.
+In \textup{(1)} and \textup{(2)} suppose that \eqref{eq:af} holds for
+a regular formal word.
 
 \partno{1} For arbitrary signed flights let \(h_W\) be the product, in
 travel order, of the affine reflections in the formally flat members of
@@ -156,15 +166,21 @@ plane, \(h_W=R_{H_q}\cdots R_{H_1}\) and
 \[
  q\ge\rank(I-O).
 \]
-For retroreflection \(O=-I\), the normals span \(\R^d\), \(q\ge d\) and
-\(h_W(X)=-X+t\). For zero deflection \(O=I\), \(q\ge2\) and
-\(h_W(X)=X+t\) with \(t\ne0\).
+If \(\psi(u)=-u\) as a formal germ (retroreflection), then \(O=-I\),
+the normals span \(\R^d\), \(q\ge d\) and \(h_W(X)=-X+t\).
+If \(\psi(u)=+u\) as a formal germ (zero deflection), then \(O=I\),
+\(q\ge2\) and \(h_W(X)=X+t\) with \(t\ne0\).
 
 \partno{3} Suppose a regular smooth positive-flight branch images an open
-object region stigmatically. Thus on an open set of incident pairs
-\((P,u)\), the images of the rays through \(P\) pass through a common
-point \(F(P)\). Locally \(F\) is a Euclidean isometry and all illuminated
-mirror patches of the branch are planar.
+object region stigmatically. This means that on an open set of pairs
+\((P,u)\) the supporting lines of the outgoing rays for each \(P\)
+concur at \(F(P)\), allowing virtual images. Locally \(F\) is a Euclidean
+isometry and each connected illuminated piece of a mirror is planar.
+For a real object point \(P=P_1-a u_0\) with \(a>0\),
+\[
+ F(P)=P_q-\Bigl(a+\sum_{i<q}\ell_i\Bigr)u_q .
+\]
+Thus the forward outgoing half-rays cannot concur in this case.
 \end{theorem}
 
 Put \(\omega=\dd(x_\perp\cdot\dd u)\) and let \(\mu=|\omega^m|/m!\).
@@ -179,8 +195,8 @@ components, and conversely. A connected real analytic nonplanar patch has
 \(\FF=\varnothing\) by analytic continuation. The same holds if at each
 point some finite-order derivative of the graph beyond its tangent plane
 is nonzero. Write \(S=\dd\nu|_{TM}\) for the shape operator, with either
-choice of normal. Use any local fiber coordinates \(b\) and base
-coordinates \(a\) on \(\Lines\).
+choice of normal. Use fiber coordinates \(b\) and base coordinates \(a\)
+on \(\Lines\).
 
 \begin{theorem}[Order of contact and size of the exceptional sets]\label{thm:order}
 For regular positive-flight branches the following assertions hold.
@@ -199,32 +215,49 @@ condition at every ray, for fixed \(O\in\OO(d)\),
      =O\bigl(\varepsilon^{1/\Naf(d,q)}\bigr).
 \end{equation}
 
-\partno{3a} For a countable family of \(C^\infty\) patches, consider
-finite paths having a hit on some \(M\) with \(\HH^m(\FF(M))=0\).
+\smallskip\noindent
+For both \textup{(3a)} and \textup{(3b)}, fix a countable family of
+smooth hypersurface patches \((M_\lambda)_{\lambda\in\Lambda}\), write
+\(\mathcal{M}=\bigcup_{\lambda\in\Lambda}M_\lambda\), and consider all
+finite regular positive-flight branches with each hit assigned to a
+patch of this family.
+
+\partno{3a} Consider paths having a hit on some \(M_\lambda\) with
+\(\HH^m(\FF(M_\lambda))=0\).
 A measurable set of such incident rays on which the outgoing directions
 take at most countably many values for each fixed incident direction is
-\(\mu\)-null. This includes any prescribed direction law, in particular
-\(u_{\rm out}=Ou_{\rm in}\). For an obstacle or cavity with this nullity
+\(\mu\)-null. In particular, for any single-valued law \(f\), every
+measurable set of such rays satisfying \(u_{\rm out}=f(u_{\rm in})\)
+is null. For a Borel law, including \(f(u)=Ou\), the full coincidence
+set on each branch is Borel. For an obstacle or cavity with this nullity
 condition on every patch, the directions of zero resistance and of exact
 retroreflection have spherical measure zero, counting directions with
 positive incident cross section and regular finite scattering almost
 everywhere on it.
 
-\partno{3b} Among finite paths with a hit outside \(\FF\), those satisfying
-\(u_{\rm out}=Ou_{\rm in}\) for fixed \(O\) lie in a countable union of
-smooth hypersurfaces of \(\Lines\), hence have Hausdorff dimension at most
-\(2d-3\). This applies to every path hitting a piece with
-\(\FF=\varnothing\). In the plane the same holds for
+\begin{samepage}
+\partno{3b} Fix \(O\in\OO(d)\). On each finite regular positive-flight
+branch of the fixed countable family \(\mathcal{M}\), take the incident
+rays satisfying \(u_{\rm out}=Ou_{\rm in}\) with some hit outside
+\(\FF(M_\lambda)\) on its assigned patch \(M_\lambda\). Their union
+over all these branches lies in a countable union of smooth
+hypersurfaces of \(\Lines\), hence has Hausdorff dimension at most
+\(2d-3\). The hit condition holds automatically on a patch with
+\(\FF=\varnothing\). In the plane the same conclusions hold for
 \(u_{\rm out}\cdot u_{\rm in}=c\) for each \(c\in[-1,1]\).
+\par\end{samepage}
 
 \partno{4} For an obstacle with boundary covered by countably many smooth
-patches, including planes, the same hypersurface and dimension conclusions
-hold for return to the same oriented line after a positive finite number
-of regular reflections. Invisibility by such reflections is impossible on
-a positive-measure set of directions, or from a set of observers meeting
-a positive-measure family of lines. Directions and observers here have a
-positive measure of incident rays hitting the obstacle. For observers the
-exceptional null set of directions may depend on the observer.
+patches, including planes, the regular returns to the same oriented line
+after a positive finite number of reflections admit the same hypersurface
+cover and dimension bound~\cite[\S18.5]{PW}. Invisibility by such
+reflections is impossible on a positive-measure set of directions.
+Moreover, if the obstacle is invisible from every point of an arbitrary
+set of observers, the family of \emph{all} lines through that set is
+\(\mu\)-null. We count directions and observers for which the rays
+hitting the obstacle have positive measure. Invisibility requires a
+return for almost every such ray, with the exceptional angular null
+set allowed to depend on the observer.
 \end{theorem}
 
 \begin{theorem}[Sharpness]\label{thm:sharp}
@@ -236,7 +269,8 @@ mirror \(M\), the signed word
  M,\ H_1,\ldots,H_k,\ h(M)
 \]
 induces \(h_*\) on regular branches paired at \(P,h(P)\), with
-\(\sum_{i=1}^{k+1}\ell_i=0\). For every nonidentity \(h\) one can choose
+\(\sum_{i=1}^{k+1}\ell_i=0\). For \(k=0\) this is an immediate double
+contact at \(P\) with zero flight. For every nonidentity \(h\) one can choose
 a factorization giving an open set with the first \(k\) flights positive
 and the last negative. One may take \(k=d\) for a central inversion and
 \(k=2\) for a nonzero translation.
@@ -247,8 +281,9 @@ retroreflection in \(d\) reflections on sets of positive Liouville measure.
 
 \partno{3} Smooth bounded exterior obstacles with \(\FF=\varnothing\)
 attain dimension \(2d-3\) for retroreflection in two reflections and for
-zero deflection in three. The rays enter and leave freely at infinity.
-In the second example they even return to the same oriented line.
+zero deflection in three. The rays enter and escape freely.
+The three-hit obstacle has two disjoint smooth solid components.
+Its rays return to the same oriented line.
 \end{theorem}
 
 The qualification on the choice of planes in part~\textup{(1)} is
@@ -427,6 +462,11 @@ A reduction may introduce rational denominators vanishing at the original
 center. Also the translations below are constants for phase differentiation.
 We justify both operations by descent to ordinary real Taylor series.
 This avoids a transfer assertion about arbitrary infinite series.
+The real specialization in \cite[Lemma~A.2]{PW} is a homomorphism on
+a differential ring preserving finitely many strict signs. It may have
+a kernel. Here a later interchange may require a denominator whose
+nonvanishing was not among those tests. We prove the stronger field
+embedding below.
 
 \begin{lemma}[Real Taylor specialization]\label{lem:spec}
 Let \(K\) be an ordered differential field of characteristic zero with
@@ -443,8 +483,7 @@ The embedding need not preserve the whole order. The map
 is an injective differential homomorphism into \(\R[[y]]\).
 \end{lemma}
 \begin{proof}
-We give the argument of real specialization in \cite[Lemma~A.2]{PW}
-with a generic choice of the finite-dimensional point. Order the entries
+Order the entries
 \(\partial^\alpha f_i\) by \((|\alpha|,\alpha,i)\) lexicographically.
 An entry is dependent if algebraic over the field of preceding entries.
 For each dependent entry \(v\) choose an equation over the preceding
@@ -537,11 +576,22 @@ Thus algebraicity, degree, equality of labels and the rank test
 can be normalized by one nonzero coefficient, so equality of active
 dual spaces and membership in the dual pencil are preserved by ordinary
 matrix elimination. All these tests use rational coefficients after
-choosing charts and clearing denominators. The resulting transports,
-including the chosen roots in \eqref{eq:sign}, commute with the embedding.
-Hence any finite sequence exposing a reduction after specialization
-would expose the same reduction before it. Injectivity here avoids
-having to bound the lengths of the possible sequences.
+choosing charts and clearing denominators.
+
+Suppose a sequence of interchanges in the real Taylor word exposes a
+\emph{first} cancellation or merger. We lift the sequence one move at
+a time to the word over \(R(i)\), which in Section~\ref{sec:comm}
+is \(\CC\). At each step the label tests allow the same move. Use the
+same chart, order of contacts and marked transport, forward or inverse.
+Its rational formulas over \(E(i)\) commute with \(\mathcal T\) extended
+by \(i\mapsto i\). A denominator is nonzero precisely when its image has
+nonzero constant term. The scalar \eqref{eq:sign} selects the corresponding
+root. Injectivity and commutation with phase derivatives pull back the
+graph identities \eqref{eq:graph} at every order, as well as equality
+of the oriented output and of the action. Thus the transported marks
+again correspond. At the last step equality of the marked germs or
+quadric labels lifts too, exposing the same first reduction. No bound
+on the number of interchanges is needed.
 
 An identity on lines specializes to an identity, contradicting the real
 obstruction for a nonempty reduced word. This proves the asserted use
@@ -592,8 +642,13 @@ marks of \(U\) by \(v\). Its map is
  \bigl(A(u)x+b(u)+\pi_{\chi(u)}v-A(u)\pi_u v,\chi(u)\bigr).
 \]
 Juxtaposition of words will mean first the left, then the right word.
-The reversed word \(U^{\rev}\) realizes \(\Phi^{-1}\) with the same
-oriented lines in reverse order, using signed travel. For
+The reversed word \(U^{\rev}\) realizes \(\Phi^{-1}\) by signed travel.
+It reads the directions backwards, without negation. At the same
+physical contact \(P\) on a quadric, the reversed incoming direction
+is the forward outgoing direction. Its scalar \(s_B\) is therefore the
+negative of the forward incoming scalar. This sign change occurs at
+\(B\) itself. Transport through a \emph{different} confocal reflection
+keeps \(s_B\) unchanged. For
 \(\Xi_w=(U+w)\cdot U^{\rev}\) this gives
 \begin{equation}\label{eq:shift}
  \Phi_{\Xi_w}=\Phi^{-1}\Phi_w,\qquad
@@ -653,11 +708,13 @@ or reversed word in new input coordinates. At \(w=z=0\) the coordinate
 change is invertible, since all preceding branches are reversible.
 The centered substitution with \(w,z\) retained is therefore invertible
 in the joint ring. A finite list of unshifted jet monomials independent
-over the original constants remains so over \(\CC\). Indeed a full-rank
-phase derivative minor from Lemma~\ref{lem:descent} is nonzero before
-substitution and remains nonzero after an invertible change of phase
-variables, using the chain rule and its inverse for the rows. Equivalently,
-reduce the derivative matrix modulo \((w,z)\) and use the rank there.
+over the original constants remains so over \(\CC\). Indeed the
+\emph{rank} of the phase derivative matrix in Lemma~\ref{lem:descent}
+is preserved under an invertible change of phase variables by the chain
+rule in both directions. The rows of a witnessing minor may change.
+At \(w=z=0\) choose a full-rank minor in the new coordinates. Its
+nonzero reduction modulo \((w,z)\) proves full column rank with the
+translations retained.
 All original relations persist. The argument applies to any corresponding
 finite rational transport after clearing denominators. Reversal inverts
 the transports and preserves cancellation and merger. Thus each isolated
@@ -918,7 +975,8 @@ lists, with the other contact simply reflected at its old parameter.
 The continued jets agree on \(V\) by \eqref{eq:flat}, whose equations
 ignore \(V^\perp\).
 
-For the confocal move the quadratic restriction to a parametrized line
+For the confocal move use the same normalization of each homogeneous
+matrix \(B\) in both traces. The quadratic restriction to a parametrized line
 depends only on its projection onto \(V\), since passive vectors are
 in the homogeneous kernel. In fact differentiating a defining quadratic
 along such a vector gives a linear polynomial vanishing on the quadric,
@@ -944,7 +1002,8 @@ contradict isolated reducedness.
 If \(r>0\), Lemmas~\ref{lem:cross}--\ref{lem:trace} exclude any first
 reduction in \eqref{eq:comm}. This is a reduced word of \(4r\) letters
 over \(\RR\) returning every generic oriented, hence unoriented, line
-identically. Lemma~\ref{lem:descent} excludes it. Thus \(r=0\) in the
+identically. By Lemma~\ref{lem:descent} its real Taylor image would
+still be reduced, contradicting \cite[\S18.2]{PW}. Thus \(r=0\) in the
 original reduction. Its transformations preserve the line map in the
 phase fraction field, and the resulting equality of formal series
 follows by injectivity into that field. Equation~\eqref{eq:unfold}
@@ -990,16 +1049,16 @@ One transverse reflection changes the direction. For \(s\ge2\) use
 at the reference ray, by \eqref{eq:length} and transversality.
 This contradicts \cite[Theorem~B]{PW}. Hence \(s=0\).
 
-For the Cartan--Dieudonn\'e lower bound, the orthogonal complement of
-the span of the \(q\) normals is fixed pointwise by \(O\).
-Thus \(\rank(I-O)\) is at most the dimension of that span. The cases
-\(O=-I,I\) follow, since one reflection has determinant \(-1\) and
-\(O=I,t=0\) would give an identity with the same strictly positive
-action calculation on the original path. An equality \(Ou=\pm u\)
-as a formal series forces \(O=\pm I\) by the value and first derivatives
-on the sphere. Orthogonal coordinate planes and two distinct parallel
-planes attain the two counts, by choosing rays hitting the former in
-strict order or traversing the gap between the latter.
+For the Cartan--Dieudonn\'e bound, let \(V\) be the span of the \(q\) normals.
+Since \(O\) fixes \(V^\perp\) pointwise, \(\rank(I-O)\le\dim V\le q\).
+If \(\psi(u)=-u\) as a formal germ, its value at \(u^*\) and first
+derivatives on \((u^*)^\perp\) force \(O=-I\), so \(V=\R^d\) and
+\(q\ge d\). A single plane can reverse the central ray at normal incidence.
+If \(\psi(u)=+u\) as a formal germ, similarly \(O=I\), so \(q\ge2\)
+by determinants. Then \(t=0\) would give an identity of positive action
+by the same calculation, contradicting \cite[Theorem~B]{PW}.
+The \(d\) coordinate planes hit in strict order and two distinct parallel
+planes hit in succession attain the respective bounds.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(3)}]
@@ -1031,8 +1090,20 @@ then makes \(\dd F\) orthogonal. Differentiating
 Thus \(F(P)=OP+t\) locally and \(v=Ou\). These incident pairs project
 openly to line space. Part~(2) gives formal flatness at every hit there.
 The contact maps are submersions, so the normal has zero differential
-throughout each illuminated patch and is constant on each connected
-piece. This proves planarity.
+throughout the illuminated set. Thus each connected illuminated piece
+lies in one plane.
+
+Shrink the branch so that each hit stays on its chosen piece. The
+product \(h_W\) of these plane reflections sends \(P\) to a point on
+every supporting output line of its pencil. Two nonparallel lines give
+\(F(P)=h_W(P)\). Parametrize the input by \(P_1+t u_0\). Each plane
+reflection preserves the parameter, so the last hit occurs at
+\(t=\sum_{i<q}\ell_i\). Evaluating at the object parameter \(-a\) gives
+\[
+ h_W(P_1-a u_0)=P_q-\Bigl(a+\sum_{i<q}\ell_i\Bigr)u_q .
+\]
+For \(a>0\) the unique point of concurrence lies strictly behind every
+last hit along its outgoing direction. The image is virtual.
 \end{proof}
 
 \section{A uniform test on finite jets}\label{sec:order}
@@ -1165,16 +1236,47 @@ with bounded smooth density proves \eqref{eq:sub}. The constant can
 depend on the compact regular branch and \(O\).
 \end{proof}
 
+\subsection{The one-reflection test}
+
+The first infeasible order of the polynomial test can exceed the order
+needed for a genuine optical jet. For example, \(\Naf(d,1)=2\).
+At order one take
+\[
+ b=s_b,\qquad a=s_a,\qquad P_1=(s_b,0),\qquad
+ u_0=(s_a,1),\qquad u_1=(0,-1).
+\]
+The unit equations hold through degree one, and the differential
+equations are required only at zero. There \(n=u_0-u_1=2e_d\),
+\(\partial_{a_j}n=e_j\), so the sum in \eqref{eq:wedgetest} is \(4m\).
+
+At order two work at the center of any candidate solution, writing
+\(w=(a,1)\) and \(P=P_1\). Since \(u_0=u_{0,d}w\) is unit to first
+order, \(\partial_{b_k}u_0=0\). Thus \(\partial_{b_k}n=0\) by
+\eqref{eq:diffeq}. Differentiate the normal equations once and subtract
+to cancel the mixed second derivatives of \(P\). This gives
+\[
+ \partial_{a_j}n\cdot\partial_{b_k}P
+ =\partial_{b_k}n\cdot\partial_{a_j}P=0 .
+\]
+The vectors \(\partial_{b_k}P=e_k+(\partial_{b_k}P_d)w\) are independent
+modulo \(w\), so they span \(n^\perp\). Every \(\partial_{a_j}n\) is
+therefore parallel to \(n\), violating \eqref{eq:wedgetest}. For an
+actual one-hit branch, the fiber alone parametrizes the mirror at fixed
+direction. If \(\partial_b u_1=0\), then \(\partial_b n=0\), and
+\eqref{eq:wedge} already forces \(S=0\).
+
 \section{Exceptional sets of rays and observers}\label{sec:measure}
 
-Each finite sequence of patches gives countably many local branches.
+Fix the countable family \((M_\lambda)_{\lambda\in\Lambda}\) of
+Theorem~\ref{thm:order}. Its finite lists form a countable set, and
+each list admits a countable cover by local branches.
 Indeed the space of tuples of a line and its specified finite list
 of contacts is second countable as a subspace of a finite product.
 At a regular tuple the implicit function theorem gives a branch on
 an open line chart, and a countable subcover suffices. Positivity
 persists after shrinking. We can ignore first-hit restrictions on
 these enlarged charts, so accumulating pieces of the obstacle do not
-require local finiteness. There are only countably many finite words.
+require local finiteness.
 In the coordinates \((x_\perp,u)\) the measure is
 \(\dd x_\perp\,\dd\sigma(u)\), with Euclidean measure on \(u^\perp\)
 and spherical area \(\sigma\). Indeed the change to \(p_i\) in
@@ -1214,8 +1316,10 @@ the countable union of the null sets already removed and the sets \(Z\),
 the given measurable set has null sections for almost every \(a\).
 Fubini gives the assertion. This order of taking the two density
 arguments also works without a measurable enumeration of the outputs.
-For each fixed orthogonal law its whole solution set on the enlarged
-charts is measurable.
+For an arbitrary single-valued law this proves nullity for every
+measurable subset of its coincidence set. If \(f\) is Borel, the
+coincidence set itself on a branch is Borel as the inverse image of
+the diagonal under \(L\mapsto(u_q(L),f(u_0(L)))\).
 
 For an incident direction \(v\), the longitudinal component of resistance
 in the incoming convention is, up to a positive normalization,
@@ -1248,32 +1352,39 @@ giving dimension at most \(2m-1\) and zero \(2m\)-dimensional measure.
 For \(d=2\) the scalar condition is the union of the two rotation laws
 through angles \(\pm\arccos c\), with repetitions allowed at the endpoints.
 
-For part~(4) use the difference of the full line map and the identity
-in a common chart near a returning ray. An identically zero Taylor
-series would contradict \cite[Theorem~B and \S18.5]{PW}, since for
+For part~(4) the hypersurface cover for regular returns to the same
+oriented line is due to Peng and Wu~\cite[\S18.5]{PW}. We recall
+the argument to specify the cover used below. Take the difference of
+the full line map and the identity in a common chart near a returning
+ray. An identically zero Taylor series would contradict
+\cite[Theorem~B]{PW}, since for
 \(q\ge2\) the action at this ray is
 \[
     \sum_{i=1}^{q-1}\ell_i(1-u_0\cdot u_i)
           \ \ge\ \tfrac12\ell_1|u_0-u_1|^2>0 .
 \]
 For \(q=1\) return is impossible. Formula~\eqref{eq:strata} and the
-countable charts give the claim even on flat patches, as in
-\cite[\S18.4]{PW}. The direction assertion follows again by disintegration
+countable charts give the claim even on flat patches. The direction
+assertion follows again by disintegration
 over the sphere, omitting lines that never hit the obstacle.
 \end{proof}
 
 \subsection{Pencils through an arbitrary set of observers}
 
+The additional step for observers is to disintegrate this cover along
+pencils. A null set in line space can contain a whole pencil, and the
+angular exceptions can depend on its vertex.
+
 \begin{proof}[Completion of Theorem~\ref{thm:order}\textup{(4)}]
 Let \(H\) be the countable union of Borel hypersurface patches just
-obtained, and put \(\Lambda(P,u)=(\pi_u P,u)\). It is a submersion.
+obtained, and put \(\iota(P,u)=(\pi_u P,u)\). It is a submersion.
 We claim that the set of points
 \[
- E_H=\{P:\sigma\{u:\Lambda(P,u)\in H\}>0\}
+ E_H=\{P:\sigma\{u:\iota(P,u)\in H\}>0\}
 \]
 lies in a countable union of Lipschitz graphs of dimension \(m\).
 
-For one defining function \(h\) of one patch put \(f=h\circ\Lambda\).
+For one defining function \(h\) of one patch put \(f=h\circ\iota\).
 At a zero its differential is nonzero. For a point with positive
 angular section in this patch, at a density point of that section
 \(\partial_u f=0\), so some \(\partial_{P_j}f\ne0\).
@@ -1301,7 +1412,7 @@ that even the family of all lines through \(E_H\) is null. On any one
 of the graphs \(P=P(y)\) just constructed, Rademacher's theorem gives
 differentiability at almost every parameter \(y\).
 For each such point the directions tangent to the graph have spherical
-measure zero. At a nontangent direction the map \((y,u)\mapsto\Lambda(P(y),u)\)
+measure zero. At a nontangent direction the map \((y,u)\mapsto\iota(P(y),u)\)
 has full rank, since its position derivative is the projection of the
 tangent plane onto \(u^\perp\). The inverse image of the null set \(H\)
 on the full-rank locus has measure zero. To see this, cover the differentiability
@@ -1315,11 +1426,14 @@ with the whole sphere still has null image by local Lipschitz continuity.
 Taking the countable union proves the claim.
 \end{proof}
 
+\newpage
 \section{Signed travel and mirrors with many flat points}\label{sec:signed}
 
 \subsection{Inserting a curved mirror and its image}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp}\textup{(1)}]
+When \(k=0\), reflect twice at \(P\) with \(\ell_1=0\). The second
+reflection undoes the first. Now suppose \(k\ge1\).
 Choose \(P\in M\) and a transverse outgoing unit vector \(v\) at \(P\).
 The entering velocity is its tangent reflection. For prescribed planes
 exclude directions parallel to any successive plane after propagation,
@@ -1448,7 +1562,11 @@ and its intercept on \(X_1=0\) has coordinates
 line chart, giving positive Liouville measure.
 
 At the indicated times the points and tangent planes agree with those
-of the coordinate mirrors. For \((d-1)\|\psi'\|_\infty<\kappa\),
+of the coordinate mirrors. At \(t_i\) we have \(X_i=0\) and
+\(X_j\ge\kappa\rho\) for every \(j\ne i\). Restrict the \(i\)-th
+graph to \(|X_i|<\kappa\rho/3\) and \(X_j>2\kappa\rho/3\) for all
+\(j\ne i\). These disjoint patches contain all the prescribed hits.
+For \((d-1)\|\psi'\|_\infty<\kappa\),
 the left side of \eqref{eq:cantor} minus the right side along the
 trajectory decreases strictly before \(t_j\) and increases strictly
 after \(t_j\), on each smooth segment and hence across the other
@@ -1514,12 +1632,13 @@ The finite-order conclusion above suffices there.
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp}\textup{(3)}]
 Fix orthonormal vectors \(e_1,e_2\), and compute in their oriented plane.
-A central reflection preserves the signed angular momentum
+A reflection on a sphere centered at the origin preserves the signed angular momentum
 \(X_1u_2-X_2u_1\) (here subscripts denote components), since the
 change of velocity is radial. It also preserves the plane of motion.
-Use polar angles measured from \(e_1\). At a contact of polar angle
-\(\theta\), reflection takes velocity angle \(\varphi\) to
-\(2\theta+\pi-\varphi\) modulo \(2\pi\), by reflection in the tangent.
+Measure angles from \(e_1\). At polar angle \(\theta\) the tangent
+reflection takes velocity angle \(\varphi\) to \(2\theta+\pi-\varphi\)
+modulo \(2\pi\). We first compute on the supporting spheres and then
+check which contacts occur on the chosen faces.
 
 \smallskip\noindent\emph{A bowl giving retroreflection.}
 Take \(R=1\), \(a=-e_1\) and \(1/\sqrt2<r_0<r_1<1\) in
@@ -1530,12 +1649,12 @@ Here \(u_0\cdot P_1=s\), hence \(u_1=u_0-2sP_1\),
 \(P_1\cdot u_1=-s\) and the next spherical hit is
 \(P_2=P_1+2s u_1\). At \(c=1/\sqrt2\) this gives
 \[
-   u_1=-e_2,\qquad P_2=-s e_1-ce_2,\qquad u_2=e_1.
+   u_1=-e_2,\qquad P_2=-s e_1-ce_2,\qquad u_2=e_1,\qquad
+   \pi_{u_2}P_2=-ce_2 .
 \]
-Both contacts are interior to the prescribed face. The open chord lies
-inside the unit ball, and on the entering and leaving half-lines the
-axial coordinate is strictly less than \(f(\pm ce_2)=s\) except at
-contact. Thus no part of the solid blocks either half-line.
+Both contacts are interior to the face. The open chord lies inside the
+unit ball. On each exterior half-line, away from contact, the axial
+coordinate is less than \(f(\pm ce_2)=s\), so the half-line misses the solid.
 For nearby \(c\) each incident velocity at the sphere has angle
 \(\alpha\) ahead of the radius, since its radial component is positive
 and the signed momentum is \(c\). Each turn is therefore
@@ -1547,9 +1666,10 @@ and the signed momentum is \(c\). Each turn is therefore
 \]
 
 \smallskip\noindent\emph{A ball and a cap giving zero deflection.}
-Use the closed unit ball and \eqref{eq:solid} with \(R=2\),
-\(a=e_2\), \(0<r_0<r_1<\sqrt{4-1.8^2}\). The cap is disjoint from
-the ball and lies in \(X\cdot e_2>1.8\). Enter with direction \(e_1\)
+Take two disjoint smooth solid components, the closed unit ball and
+the cap \eqref{eq:solid} with \(R=2\),
+\(a=e_2\), \(0<r_0<r_1<\sqrt{4-1.8^2}\). The entire cap lies
+in \(X\cdot e_2>1.8\). Enter with direction \(e_1\)
 and foot \(ce_2\). Put
 \[
  \alpha=\arcsin c,\quad \beta=\arcsin(c/2),\quad
@@ -1601,62 +1721,74 @@ nonzero transverse to this family. Theorem~\ref{thm:order}(3b) gives
 the matching upper bounds.
 \end{proof}
 
+\newpage
 \paragraph{Reproducibility.}
-The accompanying script \texttt{verify/verify.py} uses symbolic and
-numerical checks. Test~1 treats the planar fiber formula and the
-four-block identity, with numerical trials in dimensions two and three.
-Test~2 checks representative dual-form, wedge and moving-reflection
-identities. Test~3 traces signed cancellations in two and three
-dimensions. Test~4 checks a planar mixed derivative, the normal wedge
-formula in three dimensions and sample reflection ranks. Test~5 traces
-the spherical itineraries in dimensions two through four and checks
-finite Cantor stages and planar endpoint rays. Its finite bump scaling
-is used only for these samples. The smooth limit above uses
-\(e^{-1/L}\). The general reduction, termination and measure arguments
-are analytic proofs independent of these tests.
+The script \texttt{verify/verify.py} uses Python~3 with assertions
+enabled, NumPy and SymPy. Test~1 checks the Jacobian determinant of
+the planar cotangent ansatz and composes all four blocks symbolically,
+with numerical trials in \(d=2,3\). Test~2 checks dual-form coefficients
+and determinants, a wedge determinant and normal stationarity for
+orthogonal cylinders and for a sphere and a cone. Test~3 checks flight
+signs, signed sums and output lines numerically for two inversions and
+a translation. Test~4 checks the one-hit jets of Section~\ref{sec:order}
+in \(d=2,3,4\), identity~\eqref{eq:wedge} in \(d=3\) and sample ranks
+of reflection products.
+
+Test~5 varies the frame with each obstacle fixed in \(d=2,3,4\).
+It checks spherical contacts, radial and axial inequalities, output
+directions and feet, and centered differences in \(c\). For ten Cantor
+stages it uses \(e^{-1/L}\), checks positivity at all \(1\,023\) gap
+midpoints and checks reflection laws at prescribed planar endpoints
+using the graph derivatives. These calculations provide no machine
+certification of the analytic proofs of reduction, termination,
+clearance, convergence or the measure and dimension bounds.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{BKMP}
 
-\bibitem{AP}
+\bibitem[AP]{AP}
 A. Aleksenko and A. Plakhov,
 \href{https://doi.org/10.1088/0951-7715/22/6/001}{\emph{Bodies of zero resistance and bodies invisible in one direction}},
 Nonlinearity \textbf{22} (2009), no.~6, 1247--1258.
 
-\bibitem{BKMP}
+\bibitem[BKMP]{BKMP}
 P. Bachurin, K. Khanin, J. Marklof and A. Plakhov,
 \href{https://doi.org/10.3934/jmd.2011.5.33}{\emph{Perfect retroreflectors and billiard dynamics}},
 J. Mod. Dyn. \textbf{5} (2011), no.~1, 33--48.
 
-\bibitem{BFG}
+\bibitem[BFG]{BFG}
 M. Bialy, C. Fierobe, A. Glutsyuk, M. Levi, A. Plakhov and S. Tabachnikov,
 \href{https://doi.org/10.1007/s40598-022-00198-y}{\emph{Open problems on billiards and geometric optics}},
 Arnold Math. J. \textbf{8} (2022), nos.~3--4, 411--422.
 
-\bibitem{BW}
+\bibitem[BW]{BW}
 M. Born and E. Wolf,
-\href{https://doi.org/10.1017/CBO9781139644181}{\emph{Principles of Optics}},
-Cambridge University Press, Cambridge, 1999.
+\href{https://doi.org/10.1017/CBO9781139644181}{\emph{Principles of Optics: Electromagnetic Theory of Propagation, Interference and Diffraction of Light}},
+7th ed., Cambridge University Press, Cambridge, 1999.
 
-\bibitem{PW}
+\bibitem[Glu17]{Glu17}
+A. Glutsyuk,
+\href{https://doi.org/10.1007/s12220-016-9679-x}{\emph{On 4-reflective complex analytic planar billiards}},
+J. Geom. Anal. \textbf{27} (2017), no.~1, 183--238.
+
+\bibitem[PW]{PW}
 Q. Peng and P. Wu,
-\emph{Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Euclidean Billiards},
-Preprint, Zenodo, December 2026,
-\url{https://doi.org/10.5281/zenodo.25222946}.
+\href{https://doi.org/10.5281/zenodo.25222946}{\emph{Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Euclidean Billiards}},
+Zenodo preprint, December 2026.
 
-\bibitem{Pl}
+\bibitem[Pl]{Pl}
 A. Plakhov,
 \href{https://doi.org/10.3934/dcds.2011.30.1211}{\emph{Mathematical retroreflectors}},
 Discrete Contin. Dyn. Syst. \textbf{30} (2011), no.~4, 1211--1235.
 
-\bibitem{PR}
+\bibitem[PR]{PR}
 A. Plakhov and V. Roshchina,
 \href{https://doi.org/10.1007/s10883-019-09443-8}{\emph{Invisibility in billiards is impossible in an infinite number of directions}},
 J. Dyn. Control Syst. \textbf{25} (2019), no.~4, 671--679.
 
-\bibitem{PTT}
+\bibitem[PTT]{PTT}
 A. Plakhov, S. Tabachnikov and D. Treschev,
 \href{https://doi.org/10.1016/j.geomphys.2016.04.006}{\emph{Billiard transformations of parallel flows: A periscope theorem}},
 J. Geom. Phys. \textbf{115} (2017), 157--166.

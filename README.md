@@ -23,7 +23,7 @@ This repository contains the LaTeX source (`main.tex`), compiled preprint (`main
 
 - `main.tex` — Complete LaTeX source of the manuscript.
 - `main.pdf` — Compiled PDF preprint.
-- `verify/verify.py` — Standalone Python (`numpy`, `sympy`) verification script covering symplectic afocal linearization and the 4-block commutator, inter-block non-confocality and differential stationarity, flat unfolding and signed-flight curved cancellations, curvature polynomial identities and Cartan–Dieudonné bounds, and all sharpness constructions.
+- `verify/verify.py` — Standalone Python (`numpy`, `sympy`; run without `-O`) script providing symbolic and numerical diagnostics for the planar cotangent ansatz and four-block identity, dual-form and moving-contact stationarity tests, signed-flight curved cancellations, one-hit truncated jets and reflection ranks, fixed spherical exterior itineraries, and 10-stage Smith–Volterra–Cantor planar endpoint reflections.
 
 ## Reproducing the Verification and PDF
 
